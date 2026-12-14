@@ -1,0 +1,10 @@
+[project]
+name = "backgammon-planner"
+version = "0.1.0"
+description = "Game-playing planners for backgammon"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["open-spiel>=2.0.2"]
