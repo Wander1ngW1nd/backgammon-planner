@@ -1,0 +1,175 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{amsmath,amssymb,mathtools,graphicx,booktabs}
+\geometry{paperwidth=22.4cm,paperheight=12.6cm}
+\usefonttheme{serif}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamercolor{footline}{fg=black,bg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{frametitle}{\vspace{0.25em}\insertframetitle\par\vspace{0.25em}\hrule}
+\setbeamertemplate{footline}{\hfill\insertframenumber/\inserttotalframenumber\hspace{0.8em}\vspace{0.5em}}
+\setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+\setlength{\parskip}{0.25em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\heading}[1]{\textbf{#1}\par\vspace{0.25em}}
+\newcommand{\source}[1]{\par\vfill{\scriptsize #1\par}}
+\newcommand{\kw}[1]{\textbf{#1}}
+\newcommand{\proc}[1]{\textsc{#1}}
+\newcommand{\Line}[2]{\makebox[1.4em][r]{\scriptsize #1}\hspace{0.6em}#2\\[0.17em]}
+\begin{document}
+
+\begin{frame}[t]{1. Expectimax}
+\vspace{0.65cm}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+\small
+\heading{Game model}
+\begin{tabular}{@{}l@{\enspace}p{0.75\linewidth}@{}}
+$x$ & board and player to move, before rolling \\
+$d\in D$ & one of 21 dice rolls (unordered pairs) \\
+$p(d)$ & roll probability \\
+$A(x,d)$ & legal turns after roll $d$ \\
+$T(x,d,a)$ & position after turn $a$ \\
+$r(x)$ & final game score \\
+$v_\theta(x)$ & score estimated by the neural network \\
+$h$ & number of future turns
+\end{tabular}
+
+\vspace{0.6em}
+\heading{Search value $V(x,h)$}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\[
+V(x,h)=
+\begin{cases}
+r(x), & \text{game over},\\
+v_\theta(x), & h=0,\\
+\displaystyle\sum_{d\in D}p(d)
+\max_{a\in A(x,d)}\!
+[-V(T(x,d,a),h-1)], & \text{otherwise}.
+\end{cases}
+\]
+\end{column}
+\begin{column}{0.43\textwidth}
+\heading{Algorithm 1: Expectimax}
+\hrule\vspace{0.55em}
+\begin{minipage}{\linewidth}
+\small
+\Line{1}{\kw{function} $V(x,h)$}
+\Line{2}{\quad\kw{if} $x$ terminal \kw{return} $r(x)$}
+\Line{3}{\quad\kw{if} $h=0$ \kw{return} $v_\theta(x)$}
+\Line{4}{\quad $\mathit{expected}\gets 0$}
+\Line{5}{\quad\kw{for each} $d\in D$ \kw{do}}
+\Line{6}{\qquad $\mathit{best}\gets\max_{a\in A(x,d)}[-V(T(x,d,a),h-1)]$}
+\Line{7}{\qquad $\mathit{expected}\gets\mathit{expected}+p(d)\cdot\mathit{best}$}
+\Line{8}{\quad\kw{return} $\mathit{expected}$}
+\end{minipage}
+\vspace{0.25em}\hrule
+\vspace{0.55em}
+\heading{Move selection}
+Given the observed roll $d_0$ and depth $H$,
+\[
+a^*=\argmax_{a\in A(x,d_0)}
+[-V(T(x,d_0,a),H)].
+\]
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[c]{2. Neural value function and training}
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.38\textwidth}
+\small
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\noindent\heading{Architecture}
+\[
+196\xrightarrow{\mathrm{ReLU}}512
+\xrightarrow{\mathrm{ReLU}}512
+\xrightarrow{\mathrm{ReLU}}512
+\xrightarrow{\mathrm{linear}}1
+\]
+626,689 trainable parameters.
+
+\vspace{0.65em}
+Self-play: 700,000 games (Adam).
+
+\vspace{0.8em}
+\heading{Training iteration $t$}
+Each game yields $N_t$ positions $x_i$. Compute targets with fixed $\theta_t$.
+
+\vspace{0.4em}
+Target: average of the best successor scores.
+\[
+y_i^{(t)}=\sum_{d\in D}p(d)
+\max_{a\in A(x_i,d)}
+[-v_{\theta_t}(T(x_i,d,a))].
+\]
+Use the actual score for terminal successors.
+
+\vspace{0.5em}
+Loss:
+\[
+\begin{aligned}
+\mathcal L_t(\theta)
+&=\frac1{N_t}\sum_{i=1}^{N_t}
+\bigl(v_\theta(x_i)-y_i^{(t)}\bigr)^2\\
+&\quad+\frac{\lambda}{2}\sum_l\|W_l\|_F^2.
+\end{aligned}
+\]
+\end{column}
+\begin{column}{0.60\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=9.5cm,keepaspectratio]{training_lineage.png}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}[t]{3. Search horizon and pruning}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.50\textwidth}
+\heading{Exponential search cost}
+\small
+Let $N$ count leaves, $m_0=|A(x,d_0)|$, and $b$ bound legal turns per roll.
+\[
+N=O\bigl(m_0(21b)^H\bigr).
+\]
+\par\vspace{2em}\noindent
+Branching factor can be estimated as $B\approx397$ [1], so as $N\approx m_0B^H$ we obtain:
+\par\smallskip
+{\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}cr@{}}
+\toprule
+Depth $H$ & Estimated leaves per candidate $B^H$\\
+\midrule
+0 & 1\\
+1 & 397\\
+2 & $1.58\times10^{5}$\\
+3 & $6.26\times10^{7}$\\
+\bottomrule
+\end{tabular}
+\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\heading{Reducing search cost}
+\vspace{2.5em}
+\textbf{Transposition caching}\par
+\small Reuse values of repeated positions. Batch neural evaluations. Both implemented.
+
+\vspace{1.15em}
+\normalsize\textbf{Top-$k$ move pruning}\par
+\small Rank moves by $-v_\theta(T(x,d,a))$ and expand only the top $k$ (approximate search).
+
+\vspace{1.15em}
+\normalsize\textbf{Star minimax}\par
+\small Use bounds on unexplored chance outcomes to prune branches that cannot improve the current choice.
+\end{column}
+\end{columns}
+\source{[1] A. Strehl, \emph{PureTD}, Table 23 (2026).}
+\end{frame}
+
+\end{document}
