@@ -3,7 +3,7 @@
 from bgbackend import Agent, Roll, State, legal_moves, register
 from bgbackend.engine import _make_state, _roll_child
 
-from mcts_planner import make_openspiel_mcts
+from mcts.mcts_planner import make_openspiel_mcts
 
 
 @register("mcts")

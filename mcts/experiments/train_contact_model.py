@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from contact_evaluation import _WEIGHT_NAMES, _contact_features
+from mcts.contact_evaluation import _WEIGHT_NAMES, _contact_features
 
 _TRAINING_SEED = 16684035
 _VALIDATION_SIZE = 5000

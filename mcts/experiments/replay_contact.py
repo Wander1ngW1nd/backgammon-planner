@@ -13,11 +13,11 @@ import gnubg
 import numpy as np
 import pyspiel
 
-from experiments.compare_mcts import GAME, CheckedPlanner
-from experiments.gnubg_reference import (
+from mcts.experiments.compare_mcts import GAME, CheckedPlanner
+from mcts.experiments.gnubg_reference import (
     CUBE, EVALUATION, Board, check_board_orientation, ordered_board, win_probability,
 )
-from mcts_planner import make_openspiel_mcts
+from mcts.mcts_planner import make_openspiel_mcts
 
 _VARIANTS = ("heuristic", "contact-model")
 _MAX_MEAN_MISS_PP = {"heuristic": 1.73, "contact-model": 0.62}

@@ -7,8 +7,8 @@ import unittest
 
 import pyspiel
 
-from backgammon_evaluation import evaluate_openspiel
-from bearoff import (
+from mcts.backgammon_evaluation import evaluate_openspiel
+from mcts.bearoff import (
     _action_win_probabilities,
     _after_roll,
     _home_checkers,
@@ -16,9 +16,9 @@ from bearoff import (
     _win_before_roll,
     solve_openspiel_bearoff,
 )
-from contact_evaluation import evaluate_openspiel_contact
+from mcts.contact_evaluation import evaluate_openspiel_contact
 from mcts import MCTSPlanner
-from mcts_planner import make_openspiel_mcts
+from mcts.mcts_planner import make_openspiel_mcts
 
 _GAME = pyspiel.load_game("backgammon(scoring_type=winloss_scoring)")
 _BEAROFF_POSITIONS = Path(__file__).resolve().parents[1] / "experiments" / "bearoff_positions.json"

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from experiments.match_report import load_report, recorded_pairs, save_report
+from mcts.experiments.match_report import load_report, recorded_pairs, save_report
 
 _VARIANTS = ("heuristic", "contact-model")
 _SEEDS = [(4, 5, 6), (7, 8, 9)]

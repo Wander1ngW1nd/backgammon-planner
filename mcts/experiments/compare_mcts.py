@@ -16,13 +16,13 @@ from time import process_time_ns
 import numpy as np
 import pyspiel
 
-from backgammon_evaluation import evaluate_openspiel
-from bearoff import solve_openspiel_bearoff
-from contact_evaluation import _MODEL_WEIGHT, evaluate_openspiel_contact
+from mcts.backgammon_evaluation import evaluate_openspiel
+from mcts.bearoff import solve_openspiel_bearoff
+from mcts.contact_evaluation import _MODEL_WEIGHT, evaluate_openspiel_contact
 from expectimax_backend.openspiel_bot import OpenSpielBot
 from expectimax_backend.planner_api import Planner
-from experiments.match_report import load_report, recorded_pairs, save_report
-from mcts_planner import make_openspiel_mcts as make_planner
+from mcts.experiments.match_report import load_report, recorded_pairs, save_report
+from mcts.mcts_planner import make_openspiel_mcts as make_planner
 
 GAME = pyspiel.load_game("backgammon(scoring_type=winloss_scoring)")
 _SERIES = {
@@ -35,14 +35,15 @@ _SERIES = {
 _EVALUATION_VARIANTS = ("heuristic", "contact-model")
 _SEARCH_VARIANTS = ("greedy-contact-exact", "contact-model")
 _MATCH_FILES = (
-    "mcts.py", "mcts_planner.py", "backgammon_evaluation.py", "contact_evaluation.py",
-    "bearoff.py", "expectimax_backend/openspiel_bot.py", "expectimax_backend/planner_api.py",
-    "experiments/compare_mcts.py", "experiments/match_report.py", "uv.lock",
+    "mcts/mcts.py", "mcts/mcts_planner.py", "mcts/backgammon_evaluation.py",
+    "mcts/contact_evaluation.py", "mcts/bearoff.py", "mcts/experiments/compare_mcts.py",
+    "mcts/experiments/match_report.py", "mcts/uv.lock",
+    "expectimax_backend/openspiel_bot.py", "expectimax_backend/planner_api.py",
 )
 
 
 def _run_metadata(variants: tuple[str, str], series: list[str], workers: int) -> dict:
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     try:
         git = subprocess.run(
             ["git", "-C", str(root), "rev-parse", "--verify", "HEAD"],
@@ -69,7 +70,7 @@ def _run_metadata(variants: tuple[str, str], series: list[str], workers: int) ->
         "format_version": 1,
         "git_commit": commit,
         "source_sha256": {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in _MATCH_FILES},
-        "contact_weights_sha256": hashlib.sha256((root / "contact_weights.npz").read_bytes()).hexdigest(),
+        "contact_weights_sha256": hashlib.sha256((root / "mcts/contact_weights.npz").read_bytes()).hexdigest(),
         "contact_model_weight": _MODEL_WEIGHT,
         "python": platform.python_version(),
         "platform": f"{platform.system()} {platform.machine()}",

@@ -11,7 +11,7 @@ except ModuleNotFoundError as error:
         raise
     raise unittest.SkipTest("The optional bgbackend package is not on PYTHONPATH") from error
 
-from mcts_agent import MCTSAgent
+from mcts.mcts_agent import MCTSAgent
 
 
 class SharedBackendMCTSTests(unittest.TestCase):
@@ -38,7 +38,7 @@ class SharedBackendMCTSTests(unittest.TestCase):
         self.assertTrue(after_double._ps.is_chance_node())
 
     def test_shared_runner_plays_both_seats(self):
-        games = play_match("mcts", "greedy", n_games=2, seed=42, modules=("mcts_agent",))
+        games = play_match("mcts", "greedy", n_games=2, seed=42, modules=("mcts.mcts_agent",))
         self.assertEqual({game["seed"] for game in games}, {42})
         self.assertEqual([game["a_is_player0"] for game in games], [True, False])
         self.assertTrue(all(game["points_a"] != 0 and game["moves_a"] > 0 for game in games))

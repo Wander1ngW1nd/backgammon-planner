@@ -28,44 +28,8 @@ dependencies = [
     { name = "open-spiel" },
 ]
 
-[package.optional-dependencies]
-contact-model = [
-    { name = "numpy" },
-]
-
-[package.dev-dependencies]
-contact-training = [
-    { name = "gnubg" },
-    { name = "numpy" },
-]
-
 [package.metadata]
-requires-dist = [
-    { name = "numpy", marker = "extra == 'contact-model'", specifier = ">=1.26" },
-    { name = "open-spiel", specifier = ">=2.0.2" },
-]
-provides-extras = ["contact-model"]
-
-[package.metadata.requires-dev]
-contact-training = [
-    { name = "gnubg", specifier = "==1.1.0a17" },
-    { name = "numpy", specifier = ">=1.26" },
-]
-
-[[package]]
-name = "gnubg"
-version = "1.1.0a17"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/dc/0ad13167aabfbcb7b8f61be3c4fe1cb8c2fdf7f2ab9c6f534a47c4a0ce59/gnubg-1.1.0a17-cp312-cp312-macosx_15_0_arm64.whl", hash = "sha256:1595fb0a4b0beb73ac5f70aab1d31724ff4ddcb6adf03127ff8a4561f1681609", size = 10208119, upload-time = "2026-11-06T16:59:37.442Z" },
-    { url = "https://files.pythonhosted.org/packages/d5/b7/d2e8bc5fa44fbf71e6dc06ff52c7fc9c68e6f0a8f466a36abbc417f226e7/gnubg-1.1.0a17-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:ec719c52d745535a19cce836ed81821a20b30a57943ea1b25cf0cd08516d3fc2", size = 12802263, upload-time = "2026-11-06T17:01:44.37Z" },
-    { url = "https://files.pythonhosted.org/packages/77/64/30a8bfbb393a82c70cd221467d301634ab3ffce6182f4ebdaafa057ab4ac/gnubg-1.1.0a17-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:5930b5efb430036efbfbcbcf2ea744d406409375c96a3afb3ab3f874a4bd30ec", size = 11820538, upload-time = "2026-11-06T17:01:46.362Z" },
-    { url = "https://files.pythonhosted.org/packages/95/25/f4c955c0009b11e10addad85a50bc6ec358df917b5c09f21c44ef653dbfe/gnubg-1.1.0a17-cp312-cp312-win_amd64.whl", hash = "sha256:d6ed2c39b6fe786ea11fdcb6fcf4e01bccce8457c5bd831c5802c100f3e3fb31", size = 12775462, upload-time = "2026-11-06T17:02:13.742Z" },
-    { url = "https://files.pythonhosted.org/packages/06/5f/4ede8b0be457cd186269a345a71932181355380072cfa8df8bb95c697aff/gnubg-1.1.0a17-cp313-cp313-macosx_15_0_arm64.whl", hash = "sha256:c7e3618fa9a2e4db0601ee5fb75af8a1c4a63984b47639a511f429b7078993c9", size = 10208048, upload-time = "2026-11-06T17:04:22.12Z" },
-    { url = "https://files.pythonhosted.org/packages/34/e0/94105e66857ca673fc3bc35f41088fb7775c93efc783704474ae573ac2c5/gnubg-1.1.0a17-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:7ca2b1ac76756779ad62c1e78abe2f0c5ffd8c98aef72a8a9f76089589baf57d", size = 12802260, upload-time = "2026-11-06T17:01:57.55Z" },
-    { url = "https://files.pythonhosted.org/packages/38/3a/2b331b9a0912af5b368bbf5122c172346a1515d1ecc6d4a9309ff3249fd2/gnubg-1.1.0a17-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:4be7887121231aaf3cb38e65e919ec1caad4245bfade35ab4ad433704ed77c82", size = 11820567, upload-time = "2026-11-06T17:01:59.863Z" },
-    { url = "https://files.pythonhosted.org/packages/e9/04/5552f6ba799bb49aa667064879695e86aec066dc4895962b632cfe9ce160/gnubg-1.1.0a17-cp313-cp313-win_amd64.whl", hash = "sha256:2ae92df7279fad7e8b1f4f768c231a52c064cc0203cf00379bbeeca38eb656b9", size = 12775437, upload-time = "2026-11-06T17:01:55.036Z" },
-]
+requires-dist = [{ name = "open-spiel", specifier = ">=2.0.2" }]
 
 [[package]]
 name = "ml-collections"

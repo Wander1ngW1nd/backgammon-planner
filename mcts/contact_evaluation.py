@@ -8,7 +8,7 @@ from typing import Protocol, cast
 
 import numpy as np
 
-from backgammon_evaluation import evaluate_checkers
+from mcts.backgammon_evaluation import evaluate_checkers
 from expectimax_backend.planner_api import GameState
 
 

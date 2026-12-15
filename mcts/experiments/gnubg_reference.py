@@ -5,7 +5,7 @@ from functools import lru_cache
 import gnubg
 import pyspiel
 
-from contact_evaluation import _oriented_checkers
+from mcts.contact_evaluation import _oriented_checkers
 
 Board = tuple[tuple[int, ...], tuple[int, ...]]
 CUBE = gnubg.cube_info(

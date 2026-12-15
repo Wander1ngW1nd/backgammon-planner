@@ -10,9 +10,9 @@ import random
 import numpy as np
 import pyspiel
 
-from backgammon_evaluation import evaluate_openspiel
-from contact_evaluation import _in_contact, _oriented_checkers
-from experiments.gnubg_reference import Board, check_board_orientation, win_probability
+from mcts.backgammon_evaluation import evaluate_openspiel
+from mcts.contact_evaluation import _in_contact, _oriented_checkers
+from mcts.experiments.gnubg_reference import Board, check_board_orientation, win_probability
 
 _GAME = pyspiel.load_game("backgammon(scoring_type=winloss_scoring)")
 _GAME_COUNT = 1550

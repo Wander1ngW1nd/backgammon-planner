@@ -5,7 +5,7 @@ Backfilled on 2026-12-15. This log records why we ran each experiment, what chan
 ## Setup and controls
 
 - OpenSpiel 2.0.2, Python 3.12.12, Linux. Dependencies are locked in [uv.lock](uv.lock). The backend was `pyspiel.load_game("backgammon(scoring_type=winloss_scoring)")`, using standard 15-checker backgammon, no doubling cube, and OpenSpiel's default `max_player_turns=500`. A win is +1, a loss −1, and a draw 0.
-- The [shared planner API](expectimax_backend/planner_api.py) takes one decision after the roll and returns an action ID. [OpenSpielBot](expectimax_backend/openspiel_bot.py) bridges it to `pyspiel.evaluate_bots`. OpenSpiel can represent a double as two successive decisions by the same player, so the search budget is per API decision.
+- The [shared planner API](../expectimax_backend/planner_api.py) takes one decision after the roll and returns an action ID. [OpenSpielBot](../expectimax_backend/openspiel_bot.py) bridges it to `pyspiel.evaluate_bots`. OpenSpiel can represent a double as two successive decisions by the same player, so the search budget is per API decision.
 - For each dice seed, we played twice and swapped sides. The planner and opponent each had their own fixed RNG seed within a pair. Matchups using the same seed series can be compared pair by pair. When reported, 95% percentile bootstrap intervals use 10,000 resamples of whole dice pairs.
 - Reported times are medians of **CPU time** per decision with more than one legal action, on one Intel Core i5-11400H. They describe the recorded runs. Process concurrency and the positions reached varied between runs.
 - The checked runner verified that each output was legal and the input state's serialized representation stayed the same. A first long baseline run was interrupted before it wrote its results. The reported sample uses the restarted run with a checkpoint after each completed pair.
@@ -171,7 +171,7 @@ Missed win probability is the best exact value for the current roll minus the ex
 
 **Full-game check.** Replayed H3 and H4 with identical opponents and dice seeds. The exact action hook was used on 12 non-forced decisions in 11 of the 192 games. It changed no W/L outcomes (65/128 on H3 and 43/64 on H4, identical game by game to the prior baseline). Counting forced actions in the preliminary prototype gave 26 uses in 21 games. Injecting the same exact values into eligible MCTS leaves as well as solving the root subgame also left all 192 outcomes identical. The integrated hook's median CPU time was 0.11 ms on H3 and 0.13 ms on H4. A synthetic cold-cache calculation with four checkers each on point 6 took about 0.49 s wall time.
 
-**Decision.** Add the exact root solver as an opt-in hook. It eliminates the measured errors in this narrow race phase. Its match-level contribution was too infrequent to move these two series. Retain the rich positional evaluator and 200-iteration MCTS for the rest of play. Replay the frozen suite with `uv run --locked python -m experiments.replay_bearoff`.
+**Decision.** Add the exact root solver as an opt-in hook. It eliminates the measured errors in this narrow race phase. Its match-level contribution was too infrequent to move these two series. Retain the rich positional evaluator and 200-iteration MCTS for the rest of play. Replay the frozen suite with `uv run --project mcts --locked python -m mcts.experiments.replay_bearoff`.
 
 ## E6. Improve contact play with a GNU Backgammon reference
 
@@ -215,12 +215,12 @@ Run from the repository root with uv and Python 3.12. The `contact-training` dep
 
 ```sh
 repro_dir="$(mktemp -d)"
-uv run --locked --group contact-training python -m experiments.collect_contact_data \
+uv run --project mcts --locked --group contact-training python -m mcts.experiments.collect_contact_data \
   --output "$repro_dir/teacher.npz"
-OPENBLAS_NUM_THREADS=1 uv run --locked --group contact-training \
-  python -m experiments.train_contact_model --data "$repro_dir/teacher.npz" \
+OPENBLAS_NUM_THREADS=1 uv run --project mcts --locked --group contact-training \
+  python -m mcts.experiments.train_contact_model --data "$repro_dir/teacher.npz" \
   --output "$repro_dir/contact_weights.npz"
-cmp contact_weights.npz "$repro_dir/contact_weights.npz"
+cmp mcts/contact_weights.npz "$repro_dir/contact_weights.npz"
 ```
 
 The two scripts should report **89,213 labelled boards** and **epoch 30 with 2.9014 pp validation RMSE**. The weight archive reproduced byte for byte on Linux x86-64 with Python 3.12.12 and locked NumPy 2.5.5. Its SHA-256 is `b8bea760b6ab9c83d76670aecbac16fe6329bdb7c0819b5f661c192bcc9685c4`. The byte comparison is for that environment. Different BLAS builds can change floating-point results.
@@ -230,7 +230,7 @@ The two scripts should report **89,213 labelled boards** and **epoch 30 with 2.9
 Run the replay on the [120 frozen positions](experiments/contact_positions.json) from the E6 contact check. Each fixture stores the planner seed and serialized OpenSpiel state. The runner compares the heuristic and shipped configurations and independently checks the legal afterstates with GNU when the last action was a roll.
 
 ```sh
-uv run --locked --group contact-training python -m experiments.replay_contact --check \
+uv run --project mcts --locked --group contact-training python -m mcts.experiments.replay_contact --check \
   --output /tmp/mcts-contact.json
 ```
 
@@ -239,10 +239,10 @@ The expected result is 100 matching legal-afterstate sets and mean missed win pr
 Run the paired matches against Rich greedy with the fixed seed series below. The JSON records the Git commit when available, source and weight hashes, game settings, agent configurations and dependency versions. Each game records the dice and agent seeds, seats, outcome and planner CPU nanoseconds for decisions with multiple legal moves. Each configuration sees the same dice seed and swaps sides. The pooled result uses a percentile bootstrap with whole dice pairs as the resampling unit.
 
 ```sh
-uv run --locked --extra contact-model python -m experiments.compare_mcts \
+uv run --project mcts --locked --extra contact-model python -m mcts.experiments.compare_mcts \
   --series G1 G2 --output /tmp/mcts-confirmation.json
 
-uv run --locked python -m experiments.replay_bearoff
+uv run --project mcts --locked python -m mcts.experiments.replay_bearoff
 ```
 
 The runner saves a checkpoint after both configurations finish a dice pair. Add `--resume` to the same command to continue from that checkpoint. Resume checks the recorded configuration and source snapshot before reusing completed pairs. Use a fresh output path to repeat a completed run.
@@ -271,8 +271,8 @@ The review measured CPU time on G3 for decisions with multiple legal actions. On
 Reproduce the game outcomes with the match runner's search comparison. The JSON includes each dice seed, agent seed, seat and result.
 
 ```sh
-OPENBLAS_NUM_THREADS=1 uv run --locked --extra contact-model \
-  python -m experiments.compare_mcts --compare-search --series G1 G2 G3 \
+OPENBLAS_NUM_THREADS=1 uv run --project mcts --locked --extra contact-model \
+  python -m mcts.experiments.compare_mcts --compare-search --series G1 G2 G3 \
   --workers 5 --output /tmp/mcts-search-control.json
 ```
 
@@ -286,12 +286,12 @@ For each new run, append the question, reference version, one change or clearly 
 
 ```python
 from expectimax_backend.openspiel_bot import OpenSpielBot
-from mcts_planner import make_openspiel_mcts
+from mcts.mcts_planner import make_openspiel_mcts
 
 bot = OpenSpielBot(make_openspiel_mcts(seed=42))
 ```
 
-Use `uv run --locked --extra contact-model` from the repository root. For the E6 control, call `make_openspiel_mcts(variant="heuristic", seed=42)`. Create a fresh state for each game and pass the two bots and the recorded dice seed to `pyspiel.evaluate_bots(state, bots, dice_seed)`. Swap the bots and recreate them with the same per-agent seeds for the second game.
+Use `uv run --project mcts --locked --extra contact-model` from the repository root. For the E6 control, call `make_openspiel_mcts(variant="heuristic", seed=42)`. Create a fresh state for each game and pass the two bots and the recorded dice seed to `pyspiel.evaluate_bots(state, bots, dice_seed)`. Swap the bots and recreate them with the same per-agent seeds for the second game.
 
 The initial random-rollout `mcts.py` snapshot had SHA-256 `27dd708053e19a27b7fcbd91cdc5bde52c3e0728b408208e97de342c8abff295`. The rich-leaf `mcts.py` snapshot for E3–E4 is `6ec6e1ea5dc09fba35a6937793888a7b6349b6e6e3cb2a612d3d6d426e4cd290` and `backgammon_evaluation.py` is `d20d16051d1305d46552b2967ffed8f2d90785804d24a2544cba59873c610c4d`. The shared protocol and OpenSpiel adapter first appeared in project commit `a5adf4b` and now live in `expectimax_backend`. The E5 snapshots are `9075bd92c1b6b05115f5e9507e3bfb38a05b26061c1ae03c414f5f9e200b7c03` for `mcts.py` and `8d64018bf857a85310f7cc1d4f81bf743b435cc57a390a22fe89ff55ee5b2143` for `bearoff.py`.
 

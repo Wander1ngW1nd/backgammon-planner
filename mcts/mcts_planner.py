@@ -1,8 +1,8 @@
 """Public configurations for running the backgammon MCTS planner in OpenSpiel."""
 
-from backgammon_evaluation import evaluate_openspiel
-from bearoff import solve_openspiel_bearoff
-from contact_evaluation import evaluate_openspiel_contact
+from mcts.backgammon_evaluation import evaluate_openspiel
+from mcts.bearoff import solve_openspiel_bearoff
+from mcts.contact_evaluation import evaluate_openspiel_contact
 from mcts import MCTSPlanner
 
 _EVALUATORS = {

@@ -32,9 +32,9 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/.ci/shared-backend/backgammon-backend
         run: |
-          uv run --locked --extra contact-model python -c "import bgbackend, mcts_agent"
-          uv run --locked --extra contact-model python -m unittest discover -v
+          uv run --project mcts --locked --extra contact-model python -c "import bgbackend, mcts.mcts_agent"
+          uv run --project mcts --locked --extra contact-model python -m unittest discover -s mcts/tests -t . -v
       - name: Check exact bear-off fixture results
-        run: uv run --locked python -m experiments.replay_bearoff
+        run: uv run --project mcts --locked python -m mcts.experiments.replay_bearoff
       - name: Check GNU contact fixture results
-        run: uv run --locked --group contact-training python -m experiments.replay_contact --check
+        run: uv run --project mcts --locked --group contact-training python -m mcts.experiments.replay_contact --check

@@ -6,8 +6,8 @@ import random
 
 import pyspiel
 
-from backgammon_evaluation import evaluate_openspiel
-from bearoff import solve_openspiel_bearoff
+from mcts.backgammon_evaluation import evaluate_openspiel
+from mcts.bearoff import solve_openspiel_bearoff
 from mcts import MCTSPlanner
 
 
