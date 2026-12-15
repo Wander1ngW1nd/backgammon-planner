@@ -1,0 +1,31 @@
+name: MCTS checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.9.18"
+          python-version: "3.12.12"
+      - name: Run unit tests
+        env:
+          PYTHONPATH: ./backgammon-backend
+        run: uv run --locked --extra contact-model python -m unittest discover
+      - name: Check exact bear-off fixture results
+        run: uv run --locked python -m experiments.replay_bearoff
+      - name: Check GNU contact fixture results
+        run: uv run --locked --group contact-training python -m experiments.replay_contact --check
