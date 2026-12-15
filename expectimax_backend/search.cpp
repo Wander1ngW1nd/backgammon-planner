@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <span>
 #include <stdexcept>
@@ -52,11 +53,22 @@ struct SearchKeyHash {
     }
 };
 
+struct SearchAbort {};
+
 class Search {
 public:
-    explicit Search(ValueNetwork& network) : network_(network) {}
+    Search(ValueNetwork& network, SearchLimits limits, SearchInfo& info)
+        : network_(network), limits_(limits), info_(info) {
+        if (limits_.seconds > 0) {
+            const auto remaining = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+                std::chrono::duration<double>(limits_.seconds));
+            deadline_ = std::chrono::steady_clock::now() + remaining;
+            use_deadline_ = true;
+        }
+    }
 
     std::vector<double> evaluate_positions(std::span<const Position> positions, int depth) {
+        check();
         if (depth == 0) {
             return evaluate_leaves(positions);
         }
@@ -70,7 +82,25 @@ public:
     }
 
 private:
+    void check() const {
+        if (use_deadline_ && std::chrono::steady_clock::now() >= deadline_) {
+            throw SearchAbort();
+        }
+    }
+
+    void charge(int count) {
+        check();
+        if (count <= 0) {
+            return;
+        }
+        if (limits_.max_evals > 0 && info_.eval_calls + count > limits_.max_evals) {
+            throw SearchAbort();
+        }
+        info_.eval_calls += count;
+    }
+
     std::vector<double> evaluate_leaves(std::span<const Position> positions) {
+        charge(static_cast<int>(positions.size()));
         if (leaf_cache_.size() >= kMaxCachedPositions) {
             leaf_cache_.clear();
         }
@@ -114,8 +144,10 @@ private:
 
     double evaluate_position(const Position& position, int depth) {
         if (const auto reward = terminal_reward(position, position.side_to_move)) {
+            charge(1);
             return *reward;
         }
+        check();
 
         const SearchKey key{position, depth};
         if (const auto cached = search_cache_.find(key); cached != search_cache_.end()) {
@@ -157,6 +189,10 @@ private:
     }
 
     ValueNetwork& network_;
+    SearchLimits limits_;
+    SearchInfo& info_;
+    std::chrono::steady_clock::time_point deadline_{};
+    bool use_deadline_ = false;
     std::unordered_map<Position, float, PositionHash> leaf_cache_;
     std::unordered_map<SearchKey, double, SearchKeyHash> search_cache_;
 };
@@ -167,7 +203,8 @@ ScoredTurn best_move(const Position& position, Dice dice, ValueNetwork& network,
     return best_move(legal_turns(position, dice), network, depth);
 }
 
-ScoredTurn best_move(std::span<const TurnResult> turns, ValueNetwork& network, int depth) {
+ScoredTurn best_move(std::span<const TurnResult> turns, ValueNetwork& network, int depth,
+                     SearchLimits limits, SearchInfo& info) {
     if (depth < 0) {
         throw std::invalid_argument("Search depth cannot be negative");
     }
@@ -182,15 +219,27 @@ ScoredTurn best_move(std::span<const TurnResult> turns, ValueNetwork& network, i
         successors.push_back(turn.position);
     }
 
-    Search search(network);
-    const auto scores = search.evaluate_positions(successors, depth);
-    const auto lowest = std::ranges::min_element(scores);
-    const auto index = static_cast<std::size_t>(lowest - scores.begin());
-    return {turns[index], static_cast<float>(-*lowest)};
+    info.complete = true;
+    try {
+        Search search(network, limits, info);
+        const auto scores = search.evaluate_positions(successors, depth);
+        const auto lowest = std::ranges::min_element(scores);
+        const auto index = static_cast<std::size_t>(lowest - scores.begin());
+        return {turns[index], static_cast<float>(-*lowest)};
+    } catch (const SearchAbort&) {
+        info.complete = false;
+        return {turns.front(), 0.f};
+    }
+}
+
+ScoredTurn best_move(std::span<const TurnResult> turns, ValueNetwork& network, int depth) {
+    SearchInfo info;
+    return best_move(turns, network, depth, {}, info);
 }
 
 float expected_best_move_value(const Position& position, ValueNetwork& network) {
-    Search search(network);
+    SearchInfo info;
+    Search search(network, {}, info);
     return static_cast<float>(search.evaluate_positions(std::span(&position, 1), 1).front());
 }
 

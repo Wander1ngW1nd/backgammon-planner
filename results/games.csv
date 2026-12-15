@@ -1,0 +1,5 @@
+series,budget_kind,budget,spec_a,spec_b,seed,a_first,points_a,plies,unfinished,moves_a,moves_b,time_a,time_b,max_time_a,max_time_b,evals_a,evals_b
+round_robin,,,random,greedy,0,True,-2,51,False,22,20,3.7417514249682426e-05,0.0029616248793900013,5.542067810893059e-06,0.0011322919744998217,0,256
+round_robin,time,0.2,greedy,expectimax:time_limit=0.2,1,True,-2,56,False,27,23,0.004549205536022782,4.396121333586052,0.0008416250348091125,0.20651750010438263,447,137899
+round_robin|ablation_time,time,0.2,expectimax:time_limit=0.2,"os_mcts:simulations=100000,time_limit=0.2",2,True,1,43,False,17,14,3.2367243324406445,2.6996482918038964,0.19186312495730817,0.21902795904316008,108437,60928
+round_robin|ablation_compute,compute,50,expectimax:max_evals=50,"os_mcts:simulations=50,max_evals=50",3,True,1,53,False,20,21,0.037901745876297355,0.03576178988441825,0.004865000024437904,0.0020087079610675573,1000,1050

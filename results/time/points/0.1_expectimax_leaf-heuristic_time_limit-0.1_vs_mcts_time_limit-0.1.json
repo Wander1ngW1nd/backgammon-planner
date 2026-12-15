@@ -1,0 +1,28 @@
+{
+  "a": "expectimax:leaf=heuristic,time_limit=0.1",
+  "b": "mcts:time_limit=0.1",
+  "budget": 0.1,
+  "budget_kind": "time",
+  "games": 48,
+  "unfinished": 0,
+  "wins_a": 18,
+  "win_rate_a": 0.375,
+  "win_rate_ci": [
+    0.2521507240406812,
+    0.5163749387475043
+  ],
+  "ppg_a": -0.4166666666666667,
+  "ppg_ci": [
+    -0.7941195585342429,
+    -0.03921377479909044
+  ],
+  "avg_time_per_move_a": 0.09616476264955705,
+  "max_time_per_move_a": 0.25883820792660117,
+  "avg_eval_calls_per_move_a": 2659.4183381088824,
+  "avg_time_per_move_b": 0.09681503693946909,
+  "max_time_per_move_b": 0.4604196669533849,
+  "avg_eval_calls_per_move_b": 2843.507380073801,
+  "moves_a": 1047,
+  "moves_b": 1084,
+  "series": "ablation_time"
+}

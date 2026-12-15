@@ -1,0 +1,28 @@
+{
+  "a": "greedy",
+  "b": "mcts:time_limit=0.1",
+  "budget": 0.1,
+  "budget_kind": "time",
+  "games": 48,
+  "unfinished": 0,
+  "wins_a": 15,
+  "win_rate_a": 0.3125,
+  "win_rate_ci": [
+    0.19945512167731494,
+    0.4533333725049633
+  ],
+  "ppg_a": -0.4791666666666667,
+  "ppg_ci": [
+    -0.8573238060994941,
+    -0.10100952723383921
+  ],
+  "avg_time_per_move_a": 0.00014651203808207456,
+  "max_time_per_move_a": 0.002103542210534215,
+  "avg_eval_calls_per_move_a": 12.684594348222424,
+  "avg_time_per_move_b": 0.09573542600203716,
+  "max_time_per_move_b": 0.16272916714660823,
+  "avg_eval_calls_per_move_b": 3141.833041958042,
+  "moves_a": 1097,
+  "moves_b": 1144,
+  "series": "vs_greedy"
+}
