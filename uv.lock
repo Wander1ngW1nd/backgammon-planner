@@ -24,16 +24,12 @@ wheels = [
 name = "backgammon-planner"
 version = "0.1.0"
 source = { virtual = "." }
-
-[package.dev-dependencies]
-dev = [
+dependencies = [
     { name = "open-spiel" },
 ]
 
 [package.metadata]
-
-[package.metadata.requires-dev]
-dev = [{ name = "open-spiel", specifier = ">=2.0.2" }]
+requires-dist = [{ name = "open-spiel", specifier = ">=2.0.2" }]
 
 [[package]]
 name = "ml-collections"

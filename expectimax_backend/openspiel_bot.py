@@ -2,7 +2,7 @@
 
 import pyspiel
 
-from planner_api import Planner
+from .planner_api import Planner
 
 
 class OpenSpielBot(pyspiel.Bot):
