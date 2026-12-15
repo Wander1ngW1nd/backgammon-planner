@@ -29,22 +29,22 @@ def _label(spec: str) -> str:
             key, value = part.split("=", 1)
             values[key] = value
     if name == "os_mcts":
-        if "time_limit" in values and float(values.get("simulations", "0")) >= 100000:
-            return f"os_mcts@{values['time_limit']}s"
-        return f"os_mcts_{values.get('simulations', '?')}"
+        simulations = values.get("simulations", "")
+        if simulations in {"50", "200", "1000"}:
+            return f"OpenSpiel MCTS ({simulations})"
+        return "OpenSpiel MCTS"
     if name == "expectimax":
-        kind = "epistmax" if values.get("leaf") == "network" else "star2"
-        if "max_evals" in values and "time_limit" not in values:
-            return f"{kind}@{values['max_evals']}"
-        if "time_limit" in values:
-            return f"{kind}@{values['time_limit']}s"
-        return kind
+        if values.get("leaf") == "network":
+            return "Expectimax (Expectimax NN)"
+        return "Expectimax (Simple Heuristic)"
     if name == "mcts":
-        if "max_evals" in values and "time_limit" not in values:
-            return f"mcts@{values['max_evals']}"
-        if "time_limit" in values:
-            return f"mcts@{values['time_limit']}s"
-        return "mcts"
+        if values.get("variant") == "simple":
+            return "MCTS (Simple Heuristic)"
+        return "MCTS (Rich + Contact Net)"
+    if name == "greedy":
+        return "Greedy (Simple Heuristic)"
+    if name == "random":
+        return "Random"
     return name
 
 
@@ -73,15 +73,15 @@ def _heatmap(matches: list[dict], path: Path) -> None:
             ppg[i, j] = match["ppg_a"]
             ppg[j, i] = -match["ppg_a"]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5.2))
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7.2))
     for axis, matrix, title, fmt in (
         (axes[0], win, "Win rate of row vs column", lambda v: f"{100 * v:.0f}%"),
         (axes[1], ppg, "Points per game of row vs column", lambda v: f"{v:+.2f}"),
     ):
         image = axis.imshow(matrix, cmap="viridis", vmin=None if title.startswith("Points") else 0,
                             vmax=None if title.startswith("Points") else 1)
-        axis.set_xticks(range(size), names, rotation=40, ha="right")
-        axis.set_yticks(range(size), names)
+        axis.set_xticks(range(size), names, rotation=40, ha="right", fontsize=8)
+        axis.set_yticks(range(size), names, fontsize=8)
         axis.set_title(title)
         for row in range(size):
             for col in range(size):
@@ -97,9 +97,10 @@ def _elo(ratings: dict, path: Path) -> None:
     items = sorted(ratings.items(), key=lambda item: item[1])
     labels = [_label(spec) for spec, _rating in items]
     values = [rating for _spec, rating in items]
-    colors = ["#DD8452" if label.startswith("os_mcts") else "#4C72B0" for label in labels]
-    fig, axis = plt.subplots(figsize=(8, 4.8))
+    colors = ["#DD8452" if label.startswith("OpenSpiel") else "#4C72B0" for label in labels]
+    fig, axis = plt.subplots(figsize=(11, 6.2))
     axis.barh(labels, values, color=colors)
+    axis.tick_params(axis="y", labelsize=9)
     axis.axvline(1500, color="0.5", lw=0.8, ls="--")
     axis.set_xlabel("Elo")
     axis.set_title("Round-robin Elo")
@@ -111,7 +112,7 @@ def _elo(ratings: dict, path: Path) -> None:
 def _strength(matches: list[dict], series: str, xlabel: str, path: Path, empty: str) -> None:
     rows = [match for match in matches if match["series"] == series and match["budget"] is not None]
     rows.sort(key=lambda match: float(match["budget"]))
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.0))
     if not rows:
         for axis in axes:
             axis.axis("off")
@@ -123,9 +124,9 @@ def _strength(matches: list[dict], series: str, xlabel: str, path: Path, empty: 
 
     groups: dict[str, list] = {}
     for match in rows:
-        groups.setdefault(_label(match["a"]).split("@", 1)[0], []).append(match)
+        groups.setdefault(_label(match["a"]), []).append(match)
     colors = ("#4C72B0", "#C44E52", "#55A868", "#8172B3")
-    opponents = {_label(match["b"]).split("@", 1)[0] for match in rows}
+    opponents = {_label(match["b"]) for match in rows}
     opponent = next(iter(opponents)) if len(opponents) == 1 else "budget-matched opponent"
     for index, (name, group) in enumerate(groups.items()):
         group.sort(key=lambda match: float(match["budget"]))

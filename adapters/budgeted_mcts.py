@@ -20,6 +20,17 @@ from mcts.mcts_agent import MCTSAgent
 from mcts.mcts_planner import _EVALUATORS
 
 
+def _backend_simple_heuristic(state, player: int) -> float:
+    """Shared backend heuristic, from ``player``'s point of view."""
+    from bgbackend.engine import _make_state
+    from bgbackend.evaluation import evaluate_for
+
+    turn = state.current_player()
+    if turn < 0:
+        turn = 0
+    return float(evaluate_for(_make_state(state, turn), player))
+
+
 class _BudgetedPlanner(MCTSPlanner):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -87,7 +98,7 @@ class BudgetedMCTSAgent(MCTSAgent):
         self.max_evals = None if max_evals is None else int(max_evals)
         self.simulations = 200 if simulations is None else int(simulations)
         self.last_eval_calls = 0
-        self.leaf_source = f"danil:{variant}"
+        self.leaf_source = "backend:simple" if variant == "simple" else f"danil:{variant}"
         self._planner = None
         super().__init__(variant=variant, seed=seed)
 
@@ -99,12 +110,16 @@ class BudgetedMCTSAgent(MCTSAgent):
 
     def choose(self, state, roll):
         if self._planner is None:
-            if self._variant not in _EVALUATORS:
+            if self._variant == "simple":
+                evaluator = _backend_simple_heuristic
+            elif self._variant in _EVALUATORS:
+                evaluator = _EVALUATORS[self._variant]
+            else:
                 raise ValueError(f"Unknown MCTS variant {self._variant!r}")
             self._planner = _BudgetedPlanner(
                 simulations=self.simulations,
                 seed=self.rng.getrandbits(64),
-                leaf_evaluator=_EVALUATORS[self._variant],
+                leaf_evaluator=evaluator,
                 exact_solver=solve_openspiel_bearoff,
             )
         deadline = None

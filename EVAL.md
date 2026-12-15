@@ -15,15 +15,18 @@ Round robin only, budget 2000 evaluations. Rating starts at 1500, K = 32.
 
 | Agent | Elo |
 |---|---:|
-| Expectimax, network, 2000 evals | 1909 |
-| Expectimax, heuristic, 2000 evals | 1618 |
-| OpenSpiel MCTS, 50 simulations | 1609 |
-| OpenSpiel MCTS, 200 simulations | 1537 |
-| OpenSpiel MCTS, 1000 simulations | 1520 |
-| Greedy | 1496 |
+| Expectimax (Expectimax NN) | 1909 |
+| Expectimax (Simple Heuristic) | 1622 |
+| OpenSpiel MCTS (50) | 1609 |
+| Greedy (Simple Heuristic) | 1574 |
+| OpenSpiel MCTS (200) | 1537 |
+| OpenSpiel MCTS (1000) | 1520 |
+| MCTS (Simple Heuristic) | 1418 |
 | Random | 811 |
 
-The network leaf is well clear of the field. Among OpenSpiel MCTS settings, 50 simulations ranks above 200 and 1000. Greedy is level with the weaker MCTS settings and far ahead of random.
+MCTS (Simple Heuristic) is the teammate MCTS scored with the shared backend heuristic, 50 games each against Expectimax (Simple Heuristic) and Greedy at 2000 evaluations. Those two results are folded into the ratings above. The other ratings are the 200-game round robin; only Greedy and Expectimax (Simple Heuristic) move, because they are the ones who played the extra matches.
+
+The network leaf is well clear of the field. Among OpenSpiel MCTS settings, 50 simulations ranks above 200 and 1000. Greedy sits between those, ahead of MCTS (Simple Heuristic) and random.
 
 ## Round robin
 
@@ -91,6 +94,15 @@ The heuristic lead stays near 63% as the budget grows. The network lead stays ab
 | 1.0s | Greedy vs MCTS | 37.5% | 25.2–51.6% | −0.40 |
 
 Under a clock, the network still beats MCTS (about 73–75%) and rarely loses to Greedy. The heuristic is roughly level with both MCTS and Greedy; the intervals at 48 games cover a tie. Giving the heuristic and MCTS more time, from 0.1s to 1.0s, does not open a gap.
+
+## Same heuristic, 2000 evaluations
+
+Teammate MCTS with the backend simple heuristic. 50 games. Win rate is the first agent.
+
+| Pair | Win rate | 95% CI | Points per game |
+|---|---:|---|---:|
+| Expectimax (Simple Heuristic) vs MCTS (Simple Heuristic) | 62.0% | 48.2–74.1% | +0.38 |
+| Greedy (Simple Heuristic) vs MCTS (Simple Heuristic) | 64.0% | 50.1–75.9% | +0.40 |
 
 ## Figures
 
