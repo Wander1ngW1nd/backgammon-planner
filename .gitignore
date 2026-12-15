@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 *.py[cod]
+_backgammon_search*.so
+_backgammon_search*.pyd
+/build/
