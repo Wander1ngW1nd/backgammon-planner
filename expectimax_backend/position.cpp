@@ -101,8 +101,9 @@ struct TurnSearch {
     }
 };
 
+template<class Collector>
 void search_turns(const Position& position, std::span<const int> dice, int first_die, Turn& moves,
-                  TurnSearch& search) {
+                  Collector& search) {
     if (dice.empty() || is_finished(position)) {
         search.record(position, moves, first_die);
         return;
@@ -150,6 +151,49 @@ void search_turns(const Position& position, std::span<const int> dice, int first
 }
 
 }  // namespace
+
+std::vector<ActionResult> decisions(const Position &position, Dice dice, bool second) {
+    struct Collector {
+        std::vector<ActionResult> out;
+        std::pair<std::size_t, int> best{};
+        int high;
+        bool split;
+        void record(const Position &p, const Turn &moves, int first) {
+            const auto rank = std::pair{moves.size(), moves.size() == 1 ? first : 0};
+            if (rank < best)
+                return;
+            if (rank > best) {
+                best = rank;
+                out.clear();
+            }
+            auto digit = [&](unsigned i) {
+                if (i >= moves.size())
+                    return 25;
+                int from = moves[i].from;
+                return from == kBar ? 24 : 23 - from;
+            };
+            const int id = digit(0) + 26 * digit(1) + (moves.empty() || first != high ? 676 : 0);
+            const bool again = split && moves.size() == 2 && !is_finished(p);
+            Position next = p;
+            if (!again)
+                next.side_to_move = opponent(p.side_to_move);
+            out.push_back({id, next, again});
+        }
+    };
+    Collector c{{}, {}, std::max(dice.first, dice.second), !second && dice.first == dice.second};
+    Turn moves;
+    std::array order{dice.first, dice.second};
+    search_turns(position, order, order[0], moves, c);
+    if (dice.first != dice.second) {
+        std::swap(order[0], order[1]);
+        search_turns(position, order, order[0], moves, c);
+    }
+    std::ranges::sort(c.out, {}, &ActionResult::id);
+    c.out.erase(
+        std::unique(c.out.begin(), c.out.end(), [](auto &a, auto &b) { return a.id == b.id; }),
+        c.out.end());
+    return std::move(c.out);
+}
 
 Position Position::initial() {
     Position position;
