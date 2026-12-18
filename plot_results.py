@@ -1,7 +1,7 @@
 """Draw the four study figures from ``results/latest.json``.
 
     python plot_results.py
-    python plot_results.py --results results/latest.json --out plots
+    python plot_results.py --results results/latest.json --out runs/plots
 
 Figures, 300 dpi: win-rate heatmap, Elo bars, strength against time,
 strength against the evaluation budget.
@@ -173,7 +173,7 @@ def plot(payload: dict, out: Path) -> None:
     _heatmap(matches, out / "winrate_heatmap.png")
     _elo(payload.get("elo", {}), out / "elo_ranking.png")
     _strength(
-        matches, "ablation_time", "Time limit per move (s)", out / "strength_vs_time.png",
+        matches, "ablation_time", "Time target per move (s)", out / "strength_vs_time.png",
         "No time-budget matches in this file.",
     )
     _strength(
@@ -185,7 +185,7 @@ def plot(payload: dict, out: Path) -> None:
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Plot backgammon evaluation results")
     parser.add_argument("--results", type=Path, default=Path("results/latest.json"))
-    parser.add_argument("--out", type=Path, default=Path("plots"))
+    parser.add_argument("--out", type=Path, default=Path("runs/plots"))
     args = parser.parse_args(argv)
     payload = json.loads(args.results.read_text())
     plot(payload, args.out)

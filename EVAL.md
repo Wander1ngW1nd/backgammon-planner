@@ -1,17 +1,36 @@
 # Evaluation results
 
-Recorded on 15–16 December 2026. Raw tables are in `results/latest.json` and `results/compute/summary.csv`. Figures are in `plots/`.
+The tables below summarize archived games from 15–16 December 2026. Run this from the repository root to verify the published results without playing new games.
 
-Two studies:
+```sh
+uv run --project mcts --locked --group contact-training python -m results.reproduce
+```
 
-- **Compute.** Round robin plus an equal-evaluation ablation. 200 mirrored games per pair, 4 workers. Searchers stop at `max_evals`. The ladder opponent is OpenSpiel MCTS (`os_mcts` at 50 / 200 / 1000 simulations). The equal-budget opponent is the same OpenSpiel agent capped at the same evaluation count.
-- **Time.** Expectimax (heuristic and network) versus the registered MCTS, and both of those versus Greedy. 48 mirrored games per pair, 1 worker, move clocks 0.1s, 0.5s, and 1.0s. Search stops at 95% of the clock.
+## Source data and statistics
 
-Win rate and points per game are for the first agent. Brackets are 95% confidence intervals.
+| Input | What it covers |
+|---|---|
+| `position_quality/positions.jsonl`, `gnu2.jsonl`, `matrix21/decisions.csv` | 41 configurations on the same 1,000 positions from 243 games. One seeded run per stochastic configuration and position. Regret is the loss in GNU two-ply win probability, in percentage points. CPU times include move generation. |
+| `position_quality/phase_runs.csv` | NN MCTS with 50 and 5,000 simulations, seeds 42–49. We average the per-position sample standard deviations across positions. Width divides the mean reply edge count by 21, giving each unordered roll equal weight and counting only the first decision on doubles. |
+| `results/compute/compute.jsonl` | 4,200 round-robin games and 1,200 games against OpenSpiel MCTS at matching evaluation caps. Four workers, 200 games per pairing and budget. |
+| `results/time/time.jsonl` | 720 games across five pairings at three wall-time targets, 48 games per pairing and target, one worker. Here MCTS is the team's Hybrid agent. |
+| `results/heuristic_mcts.jsonl` | Two additional 50-game pairings with the team's MCTS using the shared heuristic. |
+
+The three game logs above, in that order, produce [the 44 match summaries and Elo](results/latest.json). Elo uses the 4,300 round-robin games in recorded order. Hybrid MCTS was outside the rating pool. Other run directories, logs and the top-level `results/games.csv` and `results/summary.csv` contain separate or preliminary runs. Exclude them to avoid double counting.
+
+Win rate and points per game are for the first agent. The tables here use 95% Wilson win-rate intervals for individual games. The reproduction command also prints paired 95% percentile bootstrap intervals using 10,000 draws and seed 20261215. It resamples whole source games for paired regret differences and opposite-seat pairs sharing a dice seed for win rates. For example, 31/50 has a paired interval of 50–74%. The two NN regret differences are 0.335 [0.247, 0.428] pp (MCTS 500 minus depth one) and 0.032 [0.009, 0.057] pp (depth one minus depth two).
+
+## Archived and current configurations
+
+- **Expectiminimax.** The released neural tournament adapter tries depths 0 and 1 with `expectimax_backend/model.pt` and keeps the last completed result. The exact historical depth schedule for the compute runs is unavailable. Some archived evaluation counts differ from a replay with the released adapter. The fixed-position study uses explicit depths and a separate native search with Star2 pruning.
+- **Budgets.** One MCTS simulation counts as one evaluation. The team's exact bear-off solver is outside that count. Expectiminimax counts leaf evaluations. Equal counts do not imply equal computational work. Wall-time budgets are soft targets. Checks between operations leave a 5% margin, yet the Hybrid agent exceeded 0.1 s on 29 of 956 measured turns against neural Expectiminimax at that target.
+- **Doubles.** In archived turn-limited games, the first MCTS decision could exhaust the budget. The second then used the first legal continuation unless an exact solution applied. Both tournament MCTS adapters now reserve half of the budget for the second decision, which can use any unspent balance. Fixed-position MCTS receives the specified simulation budget per decision.
+- **Comparisons.** The two tournament Expectiminimax variants differ in evaluator, depth policy and pruning. Even with the shared heuristic, terminal utilities differ. Team MCTS optimizes wins while heuristic Expectiminimax uses signed points. The results compare complete agent configurations.
+- **New runs.** [Current commands](README.md#run-new-experiments) include Hybrid MCTS in the round robin and use it as the matched opponent for both search budgets. They write to `runs/`. Use the archived logs for the reported comparisons.
 
 ## Elo
 
-Round robin only, budget 2000 evaluations. Rating starts at 1500, K = 32.
+Round robin only. Expectiminimax and team MCTS had a 2,000-evaluation turn cap. OpenSpiel MCTS used the simulation counts shown per decision. Rating starts at 1500, K = 32.
 
 | Agent | Elo |
 |---|---:|
@@ -24,13 +43,13 @@ Round robin only, budget 2000 evaluations. Rating starts at 1500, K = 32.
 | MCTS (Simple Heuristic) | 1418 |
 | Random | 811 |
 
-MCTS (Simple Heuristic) is the teammate MCTS scored with the shared backend heuristic, 50 games each against Expectimax (Simple Heuristic) and Greedy at 2000 evaluations. Those two results are folded into the ratings above. The other ratings are the 200-game round robin; only Greedy and Expectimax (Simple Heuristic) move, because they are the ones who played the extra matches.
+MCTS (Simple Heuristic) is the team's MCTS scored with the shared backend heuristic, 50 games each against Expectimax (Simple Heuristic) and Greedy at 2000 evaluations. Those two results are folded into the ratings above. The other ratings are the 200-game round robin; only Greedy and Expectimax (Simple Heuristic) move, because they are the ones who played the extra matches.
 
-The network leaf is well clear of the field. Among OpenSpiel MCTS settings, 50 simulations ranks above 200 and 1000. Greedy sits between those, ahead of MCTS (Simple Heuristic) and random.
+Neural Expectiminimax had the highest observed Elo. Among OpenSpiel MCTS settings, 50 simulations ranks above 200 and 1000. Greedy sits between those, ahead of MCTS (Simple Heuristic) and random.
 
 ## Round robin
 
-200 games, first agent's win rate.
+200 games per pair, first agent's win rate. In this table MCTS 50, 200 and 1000 denote OpenSpiel MCTS.
 
 | Pair | Win rate | 95% CI | Points per game |
 |---|---:|---|---:|
@@ -93,11 +112,11 @@ The heuristic lead stays near 63% as the budget grows. The network lead stays ab
 | 1.0s | Greedy vs Expectimax network | 18.8% | 10.2–31.9% | −1.15 |
 | 1.0s | Greedy vs MCTS | 37.5% | 25.2–51.6% | −0.40 |
 
-Under a clock, the network still beats MCTS (about 73–75%) and rarely loses to Greedy. The heuristic is roughly level with both MCTS and Greedy; the intervals at 48 games cover a tie. Giving the heuristic and MCTS more time, from 0.1s to 1.0s, does not open a gap.
+Neural Expectiminimax won 35–36 of 48 games against Hybrid MCTS at each time target. Heuristic Expectiminimax won 18–22 of 48. Its Wilson intervals include 50% at all three targets.
 
 ## Same heuristic, 2000 evaluations
 
-Teammate MCTS with the backend simple heuristic. 50 games. Win rate is the first agent.
+Team MCTS with the backend simple heuristic. 50 games. Win rate is the first agent.
 
 | Pair | Win rate | 95% CI | Points per game |
 |---|---:|---|---:|
@@ -105,6 +124,15 @@ Teammate MCTS with the backend simple heuristic. 50 games. Win rate is the first
 | Greedy (Simple Heuristic) vs MCTS (Simple Heuristic) | 64.0% | 50.1–75.9% | +0.40 |
 
 ## Figures
+
+To regenerate the four figures from the verified summaries in a separate directory, run the following in the full Linux environment.
+
+```sh
+uv pip install --python .venv/bin/python matplotlib
+python plot_results.py --results results/latest.json --out runs/plots
+```
+
+The archived figures are listed below.
 
 - `plots/elo_ranking.png` — round-robin Elo
 - `plots/winrate_heatmap.png` — win rate and points per game

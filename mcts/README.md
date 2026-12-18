@@ -8,7 +8,7 @@ uv run --project mcts --locked --extra contact-model python -m mcts.experiments.
 
 The `heuristic` configuration uses the hand-built board score throughout. The `contact-model` configuration blends 60% of a small GNU-trained value network with 40% of the hand-built score in contact positions. In a separated race it uses the hand-built race score. Both configurations use the exact solver for eligible races with one to four home-board checkers per player.
 
-When a decision needs search, MCTS starts a new tree and runs 200 simulations. UCT balances the mean value of explored moves with an exploration bonus. Chance nodes sample dice according to their probabilities in the backend. A new leaf sends its estimated value back up the path. Terminal leaves return the game result. The root chooses the most visited move, with cumulative value breaking ties. OpenSpiel can represent one double as two successive checker-play decisions.
+When a decision needs search, standalone MCTS starts a new tree and runs 200 simulations. UCT balances the mean value of explored moves with an exploration bonus. Chance nodes sample dice according to their probabilities in the backend. A new leaf sends its estimated value back up the path. Terminal leaves return the game result. The root chooses the most visited move, with cumulative value breaking ties. OpenSpiel can represent one double as two successive checker-play decisions.
 
 ### Use the planner from Python
 
@@ -38,7 +38,7 @@ To compare two planners in OpenSpiel, wrap each in `OpenSpielBot` and pass both 
 
 The `mcts.mcts_agent` module registers `mcts` with `bgbackend`. Its `choose(state, roll)` returns one legal full-turn successor, including both decisions when OpenSpiel splits a double.
 
-Run this from the repository root with `backend_dir` pointing to the directory that contains `bgbackend/`. If the shared backend is in a separate checkout, use that checkout's `backgammon-backend` subdirectory. The integration was verified against [the shared backend branch](https://github.com/Wander1ngW1nd/backgammon-planner/tree/7ae3238c2fefaa3b4bdeb0f050cc5da0ed86ae1d0bb75e03642750c0da4ac546/backgammon-backend).
+The shared backend is included in this repository. The command below uses the standalone agent with 200 simulations per decision. To set a turn budget, use `-m adapters` instead of `-m mcts.mcts_agent` and specify e.g. `mcts:max_evals=500`. On doubles the tournament adapter reserves half of the turn budget for the second decision, which can also use any remaining first-decision budget. The exact solver does not count towards the simulation limit. See [evaluation notes](../EVAL.md) for the historical tournament behavior.
 
 ```sh
 backend_dir="$PWD/backgammon-backend"

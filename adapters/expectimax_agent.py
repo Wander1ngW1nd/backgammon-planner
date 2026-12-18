@@ -1,9 +1,8 @@
 """Budgeted expectimax on the shared backend.
 
-``leaf="network"`` calls Marcos's C++ search at depth 0, then depth 1.
-Depth counts extra full turns after the current one. Depth 2 and above
-are not called: that part of his search has no pruning and does not return.
-There is no iterative deepening past depth 1.
+The neural agent runs the C++ search at depth 0, then tries depth 1.
+Depth counts extra full turns after the current one. The agent keeps the
+last completed result when it reaches the turn budget.
 
 ``leaf="heuristic"`` is a separate Python expectiminimax. It scores leaves
 with the shared heuristic and deepens until the clock or the evaluation
@@ -21,7 +20,7 @@ from bgbackend import Agent, chance_outcomes, evaluate_for, is_terminal, legal_m
 # Terminal results are ±1/±2/±3. The heuristic sits inside that interval.
 _LO = -3.0
 _HI = 3.0
-# C++ depth argument. Never pass 2 or more.
+# Depth schedule for the released tournament adapter.
 _CPP_DEPTHS = (0, 1)
 
 _ROOT = Path(__file__).resolve().parents[1]
@@ -55,7 +54,7 @@ class ExpectimaxAgent(Agent):
     """Iterative-deepening expectimax.
 
     ``leaf="heuristic"`` is Python expectiminimax with Star2 on the shared heuristic.
-    ``leaf="network"`` is Marcos's C++ search at depth 1 (``model.pt``).
+    ``leaf="network"`` is the C++ search up to depth 1 (``model.pt``).
     """
 
     def __init__(

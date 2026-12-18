@@ -1,31 +1,24 @@
-"""Round-robin and equal-budget matches for the backgammon planners.
+"""Mirrored games with per-turn time or evaluation budgets.
 
-Examples:
-
-    python evaluate.py --quick
-    python evaluate.py --games 20 --workers 1 --mode time
-    python evaluate.py --games 20 --workers 4 --mode compute
-    python evaluate.py --mcts-module your_package.mcts --games 20 --mode time
-
-``--quick`` plays 4 games and is the wiring check. The study size is
-``--games 500``. Time mode is single-process so the clock is meaningful.
-Compute mode caps ``max_evals`` and may use several processes.
-
-Teammate MCTS: register an agent named ``mcts`` (see adapters/mcts_template.py)
-or pass ``--mcts-module``. Until that module exists, the equal-budget series
-uses OpenSpiel MCTS as a stand-in and says so in the JSON.
+Run python evaluate.py --quick for a four-game check of the heuristic
+Expectimax agent and Hybrid MCTS. Full studies include the neural agent and require the C++ build.
+Historical match groups and reproduction instructions are in EVAL.md.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import importlib
+from importlib.metadata import version
 import json
 import math
 import random
 import sys
+import tempfile
 import time
+from functools import lru_cache
 from itertools import combinations
 from multiprocessing import Pool
 from pathlib import Path
@@ -321,7 +314,7 @@ def _mirrored(spec_a, spec_b, n_games, seed, modules, count_in, budget, budget_k
 
 
 def quick_tasks(seed: int, modules: tuple[str, ...]) -> list[dict]:
-    """Four games that touch every agent and both budget modes."""
+    """Four games covering both budget modes with the heuristic Expectimax agent."""
     time_opponent, _note = ablation_opponent(time_limit=0.2)
     eval_opponent, _note = ablation_opponent(max_evals=50)
     expectimax_time = apply_budget("expectimax", time_limit=0.2)
@@ -451,20 +444,43 @@ def _print_match(match: dict) -> None:
     )
 
 
-def _payload(rows: list[dict], args, workers: int, note: str) -> dict:
-    matches = _match_groups(rows) if rows else []
-    robin = [row for row in rows if "round_robin" in row["count_in"]]
+@lru_cache(maxsize=1)
+def _checkpoint_hash() -> str:
+    return hashlib.sha256((ROOT / "expectimax_backend/model.pt").read_bytes()).hexdigest()
+
+
+def _configuration(args, workers: int, note: str) -> dict:
+    from adapters.expectimax_agent import _CPP_DEPTHS
+
     return {
         "quick": bool(args.quick),
+        "seed": args.seed,
+        "double_budget": "half reserved for the second decision",
+        "clock_fraction": 0.95,
         "mode": "quick" if args.quick else args.mode,
         "games_requested": 4 if args.quick else args.games,
         "workers": workers,
         "ablation_note": note,
         "mcts_registered": "mcts" in AGENTS,
-        "network_checkpoint": "expectimax_backend/model.pt",
-        "cpp_expectimax_depths": [0, 1],
+        "python": sys.version.split()[0],
+        "open_spiel": version("open-spiel"),
+        "numpy": version("numpy"),
+        "torch": None if args.quick else version("torch"),
+        "network_checkpoint": None if args.quick else "expectimax_backend/model.pt",
+        "checkpoint_sha256": None if args.quick else _checkpoint_hash(),
+        "cpp_expectimax_depths": [] if args.quick else list(_CPP_DEPTHS),
         "python_search": "star2",
-        "mcts_leaf": "contact-model",
+        "mcts_leaf": "contact-model" if not args.mcts_module else None,
+        "extra_modules": args.mcts_module,
+    }
+
+
+
+def _payload(rows: list[dict], args, workers: int, note: str) -> dict:
+    matches = _match_groups(rows) if rows else []
+    robin = [row for row in rows if "round_robin" in row["count_in"]]
+    return {
+        **_configuration(args, workers, note),
         "matches": matches,
         "elo": elo_ratings(robin) if robin else {},
         "games": [_jsonable(row) for row in rows],
@@ -474,9 +490,8 @@ def _payload(rows: list[dict], args, workers: int, note: str) -> dict:
 def run(args) -> dict:
     modules = tuple(args.mcts_module) or ("adapters.mcts_template",)
     load_modules(modules)
-    from adapters.expectimax_agent import ExpectimaxAgent
 
-    if args.mode == "time" and args.workers != 1 and not args.quick:
+    if args.mode in ("time", "both") and args.workers != 1 and not args.quick:
         raise SystemExit("Time mode needs --workers 1 so the clock is not shared across processes.")
     tasks = quick_tasks(args.seed, modules) if args.quick else study_tasks(args, modules)
     note = ablation_opponent()[1]
@@ -487,12 +502,18 @@ def run(args) -> dict:
         print(f"MCTS leaf: {mcts_probe.leaf_source}", flush=True)
     else:
         print("Expectimax leaf: heuristic", flush=True)
-    del ExpectimaxAgent
     if note:
         print(note, flush=True)
     workers = 1 if args.quick else args.workers
-    print(f"Playing {len(tasks)} game(s), workers={workers}", flush=True)
-    args.output.mkdir(parents=True, exist_ok=True)
+    if args.output is None:
+        runs = ROOT / "runs"
+        runs.mkdir(exist_ok=True)
+        args.output = Path(tempfile.mkdtemp(prefix="tournament-", dir=runs))
+    else:
+        if args.output.exists() and (not args.output.is_dir() or any(args.output.iterdir())):
+            raise SystemExit("Choose an empty --output directory to preserve previous results.")
+        args.output.mkdir(parents=True, exist_ok=True)
+    print(f"Output directory: {args.output.resolve()}", flush=True)
     journal_path = args.output / ("quick.jsonl" if args.quick else f"{args.mode}.jsonl")
     started = time.perf_counter()
     rows: list[dict] = []
@@ -514,7 +535,13 @@ def run(args) -> dict:
                 {key: value for key, value in partial.items() if key != "games"}
             ))
 
-    journal_path.write_text("")
+    # Record the plan before the first move, even if the run is interrupted.
+    config = _configuration(args, workers, note)
+    config["tasks"] = tasks
+    with (args.output / "config.json").open("x") as handle:
+        json.dump(config, handle, indent=2)
+    journal_path.touch(exist_ok=False)
+    print(f"Playing {len(tasks)} game(s), workers={workers}", flush=True)
     if workers > 1:
         with Pool(workers) as pool:
             for index, row in enumerate(pool.imap_unordered(_worker, tasks, chunksize=1), 1):
@@ -541,10 +568,12 @@ def main(argv=None) -> None:
     parser.add_argument("--mcts-module", action="append", default=[],
                         help="Module that registers the teammate agent 'mcts'. Repeatable.")
     parser.add_argument("--quick", action="store_true", help="Four-game wiring check. Does not start the study.")
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, help="Empty directory (default: a new directory in runs/)")
     args = parser.parse_args(argv)
-    if args.games < 1:
-        raise SystemExit("--games must be positive")
+    if not args.quick and (args.games < 2 or args.games % 2):
+        raise SystemExit("--games must be positive and even for complete mirrored pairs")
+    if args.workers < 1:
+        raise SystemExit("--workers must be positive")
     run(args)
 
 

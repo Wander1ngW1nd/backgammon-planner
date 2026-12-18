@@ -1,10 +1,4 @@
-"""OpenSpiel MCTS benchmark at a chosen simulation cap.
-
-This is the external difficulty ladder (50 / 200 / 1000 simulations), not the
-teammate agent. Each simulation scores one leaf with the shared heuristic, so
-the same clock and evaluation cap used by expectimax can stop the search.
-Attach the teammate agent with ``--mcts-module``.
-"""
+"""OpenSpiel UCT benchmark with the shared heuristic and optional turn limits."""
 
 from __future__ import annotations
 
@@ -17,6 +11,8 @@ from open_spiel.python.algorithms.mcts import MCTSBot, SearchNode
 
 from bgbackend import Agent, evaluate, legal_moves, register, sample_roll, start_game
 from bgbackend.engine import _make_state, _roll_child
+
+from .turn_budget import decision_limits
 
 _CHANCE = pyspiel.PlayerId.CHANCE
 
@@ -140,17 +136,22 @@ class OpenSpielMCTSAgent(Agent):
 
     def choose(self, state, roll):
         start = time.perf_counter()
-        deadline = None if self.time_limit is None else start + 0.95 * self.time_limit
+        first_half = roll[0] == roll[1]
         counter = [0]
         ps = _roll_child(state, roll)
         player = state.turn
         while not ps.is_terminal() and not ps.is_chance_node() and ps.current_player() == player:
+            deadline, ceiling = decision_limits(
+                start, self.time_limit, self.max_evals, first_half=first_half
+            )
+            first_half = False
             actions = list(ps.legal_actions())
             if len(actions) == 1:
                 ps.apply_action(actions[0])
                 continue
-            remaining = None if self.max_evals is None else self.max_evals - counter[0]
-            sims = self.simulations if remaining is None else min(self.simulations, remaining)
+            sims = self.simulations
+            if ceiling is not None:
+                sims = min(sims, ceiling - counter[0])
             timed_out = deadline is not None and time.perf_counter() >= deadline
             if sims <= 0 or timed_out:
                 ps.apply_action(actions[0])
