@@ -3,10 +3,16 @@
 #include "position.hpp"
 
 #include <span>
+#include <functional>
 
 namespace backgammon {
 
 class ValueNetwork;
+
+using LeafBatch = std::function<std::vector<float>(std::span<const Position>)>;
+// Return values for the player about to roll. Custom evaluators use win/loss terminals.
+std::vector<double> search_values(std::span<const Position> positions, int depth,
+                                  const LeafBatch& evaluate);
 
 struct ScoredTurn {
     TurnResult turn;

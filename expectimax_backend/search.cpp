@@ -58,7 +58,7 @@ struct SearchAbort {};
 class Search {
 public:
     Search(ValueNetwork& network, SearchLimits limits, SearchInfo& info)
-        : network_(network), limits_(limits), info_(info) {
+        : network_(&network), limits_(limits), info_(&info) {
         if (limits_.seconds > 0) {
             const auto remaining = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
                 std::chrono::duration<double>(limits_.seconds));
@@ -66,6 +66,8 @@ public:
             use_deadline_ = true;
         }
     }
+
+    explicit Search(const LeafBatch& evaluate) : custom_(&evaluate) {}
 
     std::vector<double> evaluate_positions(std::span<const Position> positions, int depth) {
         check();
@@ -90,13 +92,13 @@ private:
 
     void charge(int count) {
         check();
-        if (count <= 0) {
+        if (count <= 0 || !info_) {
             return;
         }
-        if (limits_.max_evals > 0 && info_.eval_calls + count > limits_.max_evals) {
+        if (limits_.max_evals > 0 && info_->eval_calls + count > limits_.max_evals) {
             throw SearchAbort();
         }
-        info_.eval_calls += count;
+        info_->eval_calls += count;
     }
 
     std::vector<double> evaluate_leaves(std::span<const Position> positions) {
@@ -109,24 +111,29 @@ private:
         std::vector<float*> cached_scores(positions.size(), nullptr);
         std::vector<float*> new_scores;
         std::vector<Features> batch;
+        std::vector<Position> custom_batch;
         for (std::size_t index = 0; index < positions.size(); ++index) {
             const auto& position = positions[index];
             if (const auto reward = terminal_reward(position, position.side_to_move)) {
-                scores[index] = *reward;
+                scores[index] = custom_ ? std::clamp(*reward, -1, 1) : *reward;
                 continue;
             }
             const auto [cached, inserted] = leaf_cache_.try_emplace(position, 0.0F);
             cached_scores[index] = &cached->second;
             if (inserted) {
                 new_scores.push_back(&cached->second);
-                batch.push_back(encode(position));
+                if (custom_) custom_batch.push_back(position);
+                else batch.push_back(encode(position));
             }
         }
 
         const std::span<const Features> inputs(batch);
-        for (std::size_t start = 0; start < inputs.size(); start += kInferenceBatchSize) {
-            const auto count = std::min(kInferenceBatchSize, inputs.size() - start);
-            const auto values = network_.evaluate_batch(inputs.subspan(start, count));
+        for (std::size_t start = 0; start < new_scores.size(); start += kInferenceBatchSize) {
+            const auto count = std::min(kInferenceBatchSize, new_scores.size() - start);
+            const auto values = custom_
+                ? (*custom_)(std::span<const Position>(custom_batch).subspan(start, count))
+                : network_->evaluate_batch(inputs.subspan(start, count));
+            if (values.size() != count) throw std::runtime_error("Wrong leaf batch size");
             for (std::size_t index = 0; index < values.size(); ++index) {
                 if (!std::isfinite(values[index])) {
                     throw std::runtime_error("The evaluator returned a non-finite value");
@@ -145,7 +152,7 @@ private:
     double evaluate_position(const Position& position, int depth) {
         if (const auto reward = terminal_reward(position, position.side_to_move)) {
             charge(1);
-            return *reward;
+            return custom_ ? std::clamp(*reward, -1, 1) : *reward;
         }
         check();
 
@@ -188,9 +195,10 @@ private:
         return score;
     }
 
-    ValueNetwork& network_;
+    ValueNetwork* network_ = nullptr;
+    const LeafBatch* custom_ = nullptr;
     SearchLimits limits_;
-    SearchInfo& info_;
+    SearchInfo* info_ = nullptr;
     std::chrono::steady_clock::time_point deadline_{};
     bool use_deadline_ = false;
     std::unordered_map<Position, float, PositionHash> leaf_cache_;
@@ -198,6 +206,12 @@ private:
 };
 
 }  // namespace
+
+std::vector<double> search_values(std::span<const Position> positions, int depth,
+                                  const LeafBatch& evaluate) {
+    if (depth < 0) throw std::invalid_argument("Negative depth");
+    return Search(evaluate).evaluate_positions(positions, depth);
+}
 
 ScoredTurn best_move(const Position& position, Dice dice, ValueNetwork& network, int depth) {
     return best_move(legal_turns(position, dice), network, depth);

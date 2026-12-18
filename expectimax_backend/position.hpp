@@ -47,6 +47,10 @@ struct TurnResult {
 // board constraints and leaves the original position intact on failure.
 bool apply_move(Position& position, const Turn& turn);
 
+// OpenSpiel decision order, retaining distinct actions and half-doubles.
+struct ActionResult { int id; Position position; bool again; };
+std::vector<ActionResult> decisions(const Position&, Dice, bool second = false);
+
 // Returns one representative per legal resulting position. A forced pass has no moves.
 std::vector<TurnResult> legal_turns(const Position& position, Dice dice);
 
