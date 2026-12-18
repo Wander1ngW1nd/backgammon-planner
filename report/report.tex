@@ -1,0 +1,133 @@
+% Compile twice with pdfLaTeX. No external figures or .bib file required.
+% Individual authors:
+% Contact email:
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Planning Agents for Backgammon},
+            pdfauthor={Team 5, Skoltech}}
+\urlstyle{same}
+\begin{document}
+\title{Planning Agents for Backgammon}
+\author{\IEEEauthorblockN{Gadzhi Askhabaliev, Danil Islamov, Viktor Novoseltsev,  Mark Sulimov, Vladislav Zagorodnyuk}}
+\maketitle
+
+\begin{abstract}
+We implemented two backgammon agents, Expectiminimax and Monte Carlo tree search (MCTS), and tested them on 1,000 positions and in a tournament of 6,220 games. With the same neural evaluator, Expectiminimax at depth one achieved lower mean regret than MCTS at every simulation budget tested. In timed games, neural Expectiminimax won 73--75\% against Hybrid MCTS. These matches compared agents with different evaluators.
+\end{abstract}
+
+\section{Project Overview}
+In backgammon, a player sees the current dice but must anticipate how the opponent might respond to each possible future roll. Strehl reports an average of 397 roll--move combinations per turn in cubeless self-play~\cite{puretd}. TD-Gammon~\cite{tesauro} learned position values through self-play, and Van Lishout \emph{et al.}~\cite{lishout} explored MCTS for backgammon.
+
+Our goal was to compare the two search methods and measure how much each gained from better leaf evaluation. Using OpenSpiel~\cite{openspiel} for the rules, we built a shared environment, random and greedy baselines, a tournament runner, and a graphical interface. The project code is available at \url{https://github.com/Wander1ngW1nd/backgammon-planner}.
+
+\section{Implemented Methods}
+\subsection{Expectiminimax and neural evaluation}
+Let $s$ describe the board, the checkers on the bar and borne off, and the player about to roll. A roll $r$ with probability $p(r)$ allows a set $A(s,r)$ of legal full turns. Playing $a\in A(s,r)$ gives the next state $T(s,r,a)$. We define $V_h(s)$ as the value to the player about to roll with $h$ turns left to search. Terminal states return their signed payoff. At a nonterminal leaf, $V_0(s)=v(s)$ is the evaluator's prediction. For $h>0$ at a nonterminal state,
+\begin{equation}
+ V_h(s)=\sum_{r}p(r)\max_{a\in A(s,r)}
+       \bigl[-V_{h-1}(T(s,r,a))\bigr].
+ \label{eq:backup}
+\end{equation}
+The opening roll excludes doubles. Subsequent rolls have 21 unordered outcomes, with probability $1/36$ for each double and $2/36$ for each other pair. The player chooses a move after seeing the dice, so we maximize separately for each roll. The minus sign changes perspective after a full turn. At the root we already know $r_0$ and choose the move maximizing $-V_h(T(s,r_0,a))$. Thus $h=0$ is greedy and $h=1$ includes the opponent's reply.
+
+We trained a neural network (NN) to estimate expected points at the leaves. It takes 196 board features, passes them through three 512-unit ReLU layers, and outputs a single linear prediction. For self-play training, we fixed the current weights and used the one-turn value in~(\ref{eq:backup}) as the target, with exact scores for terminal positions. We used Adam to minimize squared error with an $L_2$ weight penalty.
+
+We cache repeated positions and batch neural evaluations. In the fixed-position tests, we also used Star2 pruning~\cite{ballard}. Once we have a move to beat, we use the Rich heuristic to pick one opponent reply per roll. We score these replies with the selected evaluator at the required depth. Their weighted mean gives a lower bound on the opponent's expected return under optimal play within the search horizon. If those replies alone rule out an improvement, we skip the remaining replies.
+
+\subsection{Monte Carlo tree search}
+Our agent builds a fresh tree for each decision. Chance nodes sample rolls according to their probabilities. At a player node $u$, the agent tries unvisited actions in random order, then selects the action $a$ maximizing the UCT score~\cite{uct}
+\begin{equation}
+ \sigma(u)\frac{W(u,a)}{N(u,a)}
+ +\sqrt{\frac{2\ln N(u)}{N(u,a)}}.
+\end{equation}
+Here $N(u)$ and $N(u,a)$ count visits to the node and action. The square-root term encourages exploration of less visited actions. The sum $W(u,a)$ stores returns for the root player. The sign $\sigma(u)$ is $+1$ when that player acts and $-1$ when the opponent acts. This matters because a double can give the same player two consecutive decisions.
+
+At a new node we use the leaf evaluator. At a terminal node we use the outcome. We increment the visit count and add the same return at every node along the path. The most visited root action wins, with cumulative return breaking ties. The simulation budget covers a decision in position tests and a full turn in tournament play. Our tournament agent uses an exact win-probability solver for eligible bear-offs with at most four checkers per side.
+
+\subsection{Alternative leaf evaluators}
+\emph{Pip} compares the distance each player has left to travel and adds a five-pip penalty for every lone checker, even in a race. \emph{Rich} considers distance, blocks and hit risk in contact, then distance, borne-off checkers and the rearmost checker in races. \emph{Hybrid} uses Rich in races. In contact it blends Rich (40\%) with a separate network (60\%) trained on 84,213 boards labeled by GNU Backgammon at zero ply.
+
+We tested all four evaluators with both planners and greedy play on fixed positions. NN uses signed game points, scaled by a factor of $1/3$ in MCTS. The other evaluators use the sign of the terminal score.
+
+\section{Evaluation and Results}
+\subsection{Move quality and computation}
+We sampled 200 decisions per phase from 243 games of greedy self-play with Rich and a 10\% chance of random play. All agents faced the same 1,000 positions with known dice. We used the open-source engine GNU Backgammon~\cite{gnu} as an external reference. It evaluated each nonterminal successor at two ply from the opponent's perspective. We subtracted its win probability from one to obtain the mover's estimate $\hat p_i(a)$ and used exact outcomes for terminal moves. Regret for the chosen move $a_i$ on position $i$, in percentage points (pp), was
+\begin{equation}
+ R_i=100\bigl[\max_a\hat p_i(a)-\hat p_i(a_i)\bigr].
+\end{equation}
+Random play averaged 5.561~pp at 0.88~ms. CPU times include move generation. For this report, we calculated 95\% percentile bootstrap intervals for paired regret differences and win rates by resampling entire source games and mirrored pairs, respectively (10,000 draws).
+
+\begin{table}[t]
+\caption{Mean regret (pp) on the same 1,000 decisions. MCTS budgets count simulations. CPU time is for NN only.}
+\label{tab:moves}
+\centering
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Method & Pip & Rich & Hybrid & NN & NN (ms)\\
+\midrule
+Greedy & 2.439 & 0.889 & 0.390 & 0.290 & 1.52\\
+Expectiminimax, $h=1$ & 1.823 & 0.889 & 0.364 & 0.165 & 18.27\\
+Expectiminimax, $h=2$ & \textbf{1.374} & \textbf{0.621} & \textbf{0.195} & \textbf{0.132} & 1,456.35\\
+\midrule
+MCTS, 50 & 2.557 & 0.993 & 0.498 & 0.430 & 2.55\\
+MCTS, 100 & 2.432 & 1.024 & 0.574 & 0.476 & 3.62\\
+MCTS, 200 & 2.421 & 1.061 & 0.608 & 0.462 & 6.38\\
+MCTS, 500 & 2.373 & 0.983 & 0.631 & 0.500 & 16.00\\
+MCTS, 1,000 & 2.303 & 0.984 & 0.572 & 0.432 & 30.98\\
+MCTS, 2,000 & 2.282 & 1.071 & 0.545 & 0.477 & 57.06\\
+MCTS, 5,000 & 2.263 & 0.989 & 0.576 & 0.589 & 108.16\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:moves} shows the importance of evaluation quality. With NN and similar CPU times, depth-one Expectiminimax beat 500-simulation MCTS by 0.335~pp (95\% interval 0.249--0.428). Increasing depth to two improved regret by 0.032~pp (0.008--0.057) and cost 1.44 extra CPU seconds.
+
+\subsection{Simulation budget by game phase}
+We ran NN MCTS with eight seeds per position. Table~\ref{tab:phases} reports mean regret and the average within-position standard deviation (SD) across seeds. More simulations reduced SD in all phases, yet contact regret rose from 0.86 to 1.13~pp. A wide tree may limit coverage of the opponent's replies. However, regret fell in bear-offs despite 16.6 opponent actions per roll, so width alone cannot explain our results.
+
+\begin{table}[!t]
+\caption{NN MCTS with 50 and 5,000 simulations. Width is the mean number of opponent actions per roll.}
+\label{tab:phases}
+\centering
+\footnotesize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Regret (pp)}&\multicolumn{2}{c}{SD (pp)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Phase & Width & 50 & 5,000 & 50 & 5,000\\
+\midrule
+Opening & 25.0 & 0.50 & 0.75 & 0.41 & 0.33\\
+On the bar & 10.4 & 0.56 & 0.89 & 0.45 & 0.20\\
+Contact & 20.1 & 0.86 & 1.13 & 0.51 & 0.42\\
+Race & 5.0 & 0.15 & 0.07 & 0.08 & 0.03\\
+Bear-off & 16.6 & 0.09 & 0.03 & 0.04 & 0.01\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Full games}
+We played 6,220 games, swapping seats within pairs that shared a dice seed. Neural Expectiminimax first scored moves greedily, then attempted $h=1$ without Star2 and kept the last completed result. The heuristic version deepened the search using alpha--beta pruning and bounds at chance nodes.
+
+The shared heuristic scores pip count, blots, bar counts, closed home points and borne-off checkers. Neural Expectiminimax ranked first at 1,909 Elo, ahead of heuristic Expectiminimax (1,622) and greedy play (1,574). Ratings started at 1,500 with $K=32$ and used wins and losses.
+
+At a cap of 2,000 evaluations per turn, neural Expectiminimax beat its heuristic counterpart in 169 of 200 games (84.5\%, 95\% interval 79.5--89.5\%), averaging $+1.09$ points per game. When both planners used the simple heuristic, Expectiminimax beat our MCTS in 31 of 50 games (62\%, 95\% interval 50--74\%). With only 50 games, the search advantage remains uncertain.
+
+Against OpenSpiel MCTS, neural Expectiminimax won 92\%, 93\%, and 96\% at respective caps of 500, 2,000, and 10,000 evaluations (200 games each). Against our Hybrid MCTS it won 36, 35, and 35 of 48 games at 0.1, 0.5, and 1.0 seconds per turn, respectively. Heuristic Expectiminimax won 18, 22, and 19 games under the same clocks. Changing the evaluator reversed the observed winner at all three time limits.
+
+\section{Conclusion and Future Work}
+With NN, one extra turn of search captured most of the regret reduction at a fraction of the depth-two cost. More MCTS simulations helped in races but increased mean regret in contact. The reference measures win probability, whereas our neural Expectiminimax agent optimizes points. A direct follow-up would be to compare both planners in full games with the same network and payoff.
+
+
+\begin{thebibliography}{9}
+\bibitem{puretd} A. Strehl, ``PureTD: Reinforcement learning for backgammon money games with no evaluation-time search,'' arXiv:2608.15146, 2026.
+\bibitem{tesauro} G. Tesauro, ``Temporal difference learning and TD-Gammon,'' \emph{Commun. ACM}, vol. 38, no. 3, pp. 58--68, 1995.
+\bibitem{lishout} F. Van Lishout, G. Chaslot, and J. W. H. M. Uiterwijk, ``Monte-Carlo tree search in backgammon,'' in \emph{Proc. Computer Games Workshop}, 2007, pp. 175--184.
+\bibitem{openspiel} M. Lanctot \emph{et al.}, ``OpenSpiel: A framework for reinforcement learning in games,'' arXiv:1908.09453, 2019.
+\bibitem{ballard} B. W. Ballard, ``The $*$-minimax search procedure for trees containing chance nodes,'' \emph{Artif. Intell.}, vol. 21, no. 3, pp. 327--350, 1983.
+\bibitem{uct} L. Kocsis and C. Szepesv\'ari, ``Bandit based Monte-Carlo planning,'' in \emph{Proc. European Conf. Machine Learning}, 2006, pp. 282--293.
+\bibitem{gnu} GNU Backgammon, \emph{GNU Backgammon Manual}, ver. 1.00.0. [Online]. Available: \url{https://www.gnu.org/software/gnubg/manual/gnubg.pdf}
+\end{thebibliography}
+\end{document}
+
