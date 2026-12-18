@@ -2,6 +2,14 @@
 
 We compare Expectiminimax and Monte Carlo tree search (MCTS) in cubeless backgammon. The [shared backend](backgammon-backend/README.md) uses OpenSpiel for move legality and scoring. We evaluate individual moves against GNU Backgammon and play mirrored games to measure wins and points.
 
+## Project materials
+
+- [Final report (PDF)](report/report.pdf) · [LaTeX source](report/report.tex)
+- [Expectimax slides (LaTeX)](slides/)
+- [Evaluation results and reproducibility notes](EVAL.md)
+
+## Getting started
+
 Run all commands from the repository root. Start with **one** of the sections below. The first two use the locked MCTS environment and need no compiler or PyTorch.
 
 ## Play MCTS against Greedy
