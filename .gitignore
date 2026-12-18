@@ -4,3 +4,6 @@ __pycache__/
 _backgammon_search*.so
 _backgammon_search*.pyd
 /build/
+.DS_Store
+.pytest_cache/
+/runs/
