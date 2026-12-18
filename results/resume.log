@@ -1,0 +1,917 @@
+compute resume: journal=5243 pending=157
+compute resume: journal=5243 pending=157
+  game 5244/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  7s
+  game 5245/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  8s
+  game 5246/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +3  11s
+  game 5247/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  11s
+  game 5248/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  16s
+  game 5249/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  18s
+  game 5250/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  23s
+  game 5251/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  24s
+  game 5252/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  30s
+  game 5253/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  34s
+  game 5254/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  36s
+  game 5255/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  39s
+  game 5256/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  43s
+  game 5257/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  53s
+  game 5258/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  55s
+  game 5259/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  58s
+  game 5260/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  62s
+  game 5261/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  67s
+  game 5262/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  68s
+  game 5263/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  74s
+  game 5264/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  78s
+  game 5265/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  78s
+  game 5266/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  82s
+  game 5267/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  87s
+  game 5268/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  88s
+  game 5269/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  98s
+  game 5270/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  102s
+  game 5271/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  110s
+  game 5272/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  122s
+  game 5273/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  131s
+compute resume: journal=5273 pending=127
+  game 5274/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  52s
+  game 5275/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  57s
+  game 5276/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  59s
+  game 5277/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  71s
+  game 5278/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  168s
+  game 5279/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  173s
+  game 5280/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  188s
+  game 5281/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  206s
+  game 5282/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  254s
+  game 5283/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  258s
+  game 5284/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  273s
+  game 5285/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  282s
+  game 5286/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  332s
+  game 5287/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  335s
+  game 5288/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  338s
+  game 5289/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  343s
+  game 5290/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  391s
+  game 5291/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  399s
+  game 5292/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  400s
+  game 5293/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  410s
+  game 5294/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  433s
+  game 5295/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  443s
+  game 5296/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +3  462s
+  game 5297/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  465s
+  game 5298/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  478s
+  game 5299/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  479s
+  game 5300/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  483s
+  game 5301/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  537s
+  game 5302/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  547s
+  game 5303/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  566s
+  game 5304/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  581s
+  game 5305/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  620s
+  game 5306/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  634s
+  game 5307/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  651s
+  game 5308/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  667s
+  game 5309/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  702s
+  game 5310/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  726s
+  game 5311/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  747s
+  game 5312/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  754s
+  game 5313/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  771s
+  game 5314/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  783s
+  game 5315/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  819s
+  game 5316/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  819s
+  game 5317/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  834s
+  game 5318/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  849s
+  game 5319/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  855s
+  game 5320/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  856s
+  game 5321/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  866s
+  game 5322/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  883s
+  game 5323/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +3  885s
+  game 5324/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +3  887s
+  game 5325/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  891s
+  game 5326/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  901s
+  game 5327/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  903s
+  game 5328/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  906s
+  game 5329/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  907s
+  game 5330/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  922s
+  game 5331/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  922s
+  game 5332/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  925s
+  game 5333/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  928s
+  game 5334/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  936s
+  game 5335/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  941s
+  game 5336/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  942s
+  game 5337/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points -1  943s
+  game 5338/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  955s
+  game 5339/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  960s
+  game 5340/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  963s
+  game 5341/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  967s
+  game 5342/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  972s
+  game 5343/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  974s
+  game 5344/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  976s
+  game 5345/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  983s
+  game 5346/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  988s
+  game 5347/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  989s
+  game 5348/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  994s
+  game 5349/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1003s
+  game 5350/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1004s
+  game 5351/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1009s
+  game 5352/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1016s
+  game 5353/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1023s
+  game 5354/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1024s
+  game 5355/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1026s
+  game 5356/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1037s
+  game 5357/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1041s
+  game 5358/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1042s
+  game 5359/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1043s
+  game 5360/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1055s
+  game 5361/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1057s
+  game 5362/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1058s
+  game 5363/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1060s
+  game 5364/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1071s
+  game 5365/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1073s
+  game 5366/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +3  1080s
+  game 5367/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1081s
+  game 5368/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1082s
+  game 5369/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1093s
+  game 5370/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1097s
+  game 5371/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1098s
+  game 5372/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1100s
+  game 5373/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1119s
+  game 5374/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1123s
+  game 5375/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1125s
+  game 5376/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1128s
+  game 5377/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1141s
+  game 5378/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1148s
+  game 5379/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1149s
+  game 5380/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1165s
+  game 5381/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1169s
+  game 5382/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1169s
+  game 5383/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1171s
+  game 5384/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1179s
+  game 5385/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1186s
+  game 5386/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1187s
+  game 5387/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1189s
+  game 5388/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1194s
+  game 5389/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1206s
+  game 5390/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1208s
+  game 5391/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1212s
+  game 5392/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1216s
+  game 5393/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +2  1224s
+  game 5394/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1227s
+  game 5395/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1230s
+  game 5396/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1231s
+  game 5397/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1249s
+  game 5398/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1249s
+  game 5399/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1249s
+  game 5400/5400  expectimax:leaf=network,max_evals=10000 vs os_mcts:simulations=10000,max_evals=10000  points +1  1251s
+compute reports written, games=5400, elapsed=1252s
+COMPUTE_RESUME_DONE
+COMPUTE_PLOTS_DONE
+time duel: journal=0 pending=720 pairs=15 games_per_pair=48 workers=1
+time pair: expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1 @0.1s  games=48
+  time game 1  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  6s
+  time game 2  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  10s
+  time game 3  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  15s
+  time game 4  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  22s
+  time game 5  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  27s
+  time game 6  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  30s
+  time game 7  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +3  33s
+  time game 8  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  37s
+  time game 9  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  44s
+  time game 10  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  48s
+  time game 11  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  53s
+  time game 12  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  58s
+  time game 13  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  61s
+  time game 14  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  65s
+  time game 15  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  69s
+  time game 16  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  74s
+  time game 17  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  78s
+  time game 18  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  82s
+  time game 19  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  87s
+  time game 20  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  90s
+  time game 21  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  94s
+  time game 22  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  98s
+  time game 23  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  103s
+  time game 24  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  108s
+  time game 25  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  113s
+  time game 26  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  117s
+  time game 27  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  125s
+  time game 28  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  129s
+  time game 29  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  134s
+  time game 30  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  139s
+  time game 31  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  143s
+  time game 32  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  149s
+  time game 33  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  153s
+  time game 34  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  157s
+  time game 35  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +2  162s
+  time game 36  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  165s
+  time game 37  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  169s
+  time game 38  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  174s
+  time game 39  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  178s
+  time game 40  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  184s
+  time game 41  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  188s
+  time game 42  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  191s
+  time game 43  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  196s
+  time game 44  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  201s
+  time game 45  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  207s
+  time game 46  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  211s
+  time game 47  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  215s
+  time game 48  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  219s
+time point written: expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1 @0.1s  n=48 win 0.375 ppg -0.417
+time pair: expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1 @0.1s  games=48
+  time game 49  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  223s
+  time game 50  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  224s
+  time game 51  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  227s
+  time game 52  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  229s
+  time game 53  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  232s
+  time game 54  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  234s
+  time game 55  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  237s
+  time game 56  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -2  239s
+  time game 57  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  241s
+  time game 58  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  244s
+  time game 59  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  246s
+  time game 60  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  251s
+  time game 61  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  253s
+  time game 62  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  255s
+  time game 63  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  257s
+  time game 64  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  260s
+  time game 65  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  262s
+  time game 66  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -2  265s
+  time game 67  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  267s
+  time game 68  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  269s
+  time game 69  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  269s
+  time game 70  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  271s
+  time game 71  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  274s
+  time game 72  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  275s
+  time game 73  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  277s
+  time game 74  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  279s
+  time game 75  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  282s
+  time game 76  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  284s
+  time game 77  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  286s
+  time game 78  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  289s
+  time game 79  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  290s
+  time game 80  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  293s
+  time game 81  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  295s
+  time game 82  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  298s
+  time game 83  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  300s
+  time game 84  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  302s
+  time game 85  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  305s
+  time game 86  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  307s
+  time game 87  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  309s
+  time game 88  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  312s
+  time game 89  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  315s
+  time game 90  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  317s
+  time game 91  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  319s
+  time game 92  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  322s
+  time game 93  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  324s
+  time game 94  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  327s
+  time game 95  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +2  329s
+  time game 96  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  332s
+time point written: expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1 @0.1s  n=48 win 0.750 ppg +0.917
+time pair: greedy vs expectimax:leaf=heuristic,time_limit=0.1 @0.1s  games=48
+  time game 97  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  335s
+  time game 98  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  338s
+  time game 99  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  340s
+  time game 100  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  342s
+  time game 101  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  344s
+  time game 102  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  347s
+  time game 103  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  350s
+  time game 104  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  353s
+  time game 105  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  355s
+  time game 106  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  358s
+  time game 107  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  360s
+  time game 108  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  362s
+  time game 109  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  365s
+  time game 110  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  369s
+  time game 111  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  372s
+  time game 112  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  376s
+  time game 113  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +2  378s
+  time game 114  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -3  380s
+  time game 115  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  382s
+  time game 116  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  384s
+  time game 117  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  386s
+  time game 118  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  388s
+  time game 119  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  390s
+  time game 120  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  392s
+  time game 121  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  395s
+  time game 122  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  397s
+  time game 123  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  399s
+  time game 124  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  401s
+  time game 125  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  403s
+  time game 126  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  405s
+  time game 127  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  407s
+  time game 128  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  410s
+  time game 129  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -2  411s
+  time game 130  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +2  412s
+  time game 131  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  415s
+  time game 132  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -3  417s
+  time game 133  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  419s
+  time game 134  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +2  421s
+  time game 135  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  424s
+  time game 136  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  427s
+  time game 137  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  430s
+  time game 138  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -3  432s
+  time game 139  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  434s
+  time game 140  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  435s
+  time game 141  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  437s
+  time game 142  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  440s
+  time game 143  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +2  443s
+  time game 144  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  445s
+time point written: greedy vs expectimax:leaf=heuristic,time_limit=0.1 @0.1s  n=48 win 0.396 ppg -0.375
+time pair: greedy vs expectimax:leaf=network,time_limit=0.1 @0.1s  games=48
+  time game 145  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  446s
+  time game 146  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  446s
+  time game 147  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  446s
+  time game 148  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  447s
+  time game 149  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  447s
+  time game 150  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  447s
+  time game 151  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  447s
+  time game 152  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  447s
+  time game 153  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  448s
+  time game 154  greedy vs expectimax:leaf=network,time_limit=0.1  points +1  448s
+  time game 155  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  448s
+  time game 156  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  449s
+  time game 157  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  449s
+  time game 158  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  449s
+  time game 159  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  449s
+  time game 160  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  449s
+  time game 161  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  450s
+  time game 162  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  450s
+  time game 163  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  450s
+  time game 164  greedy vs expectimax:leaf=network,time_limit=0.1  points +1  450s
+  time game 165  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  451s
+  time game 166  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  451s
+  time game 167  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  451s
+  time game 168  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  452s
+  time game 169  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  452s
+  time game 170  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  452s
+  time game 171  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  452s
+  time game 172  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  453s
+  time game 173  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  453s
+  time game 174  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  453s
+  time game 175  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  453s
+  time game 176  greedy vs expectimax:leaf=network,time_limit=0.1  points +2  453s
+  time game 177  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  454s
+  time game 178  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  454s
+  time game 179  greedy vs expectimax:leaf=network,time_limit=0.1  points +1  455s
+  time game 180  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  455s
+  time game 181  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  455s
+  time game 182  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  456s
+  time game 183  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  456s
+  time game 184  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  456s
+  time game 185  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  456s
+  time game 186  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  457s
+  time game 187  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  457s
+  time game 188  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  457s
+  time game 189  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  457s
+  time game 190  greedy vs expectimax:leaf=network,time_limit=0.1  points -1  457s
+  time game 191  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  457s
+  time game 192  greedy vs expectimax:leaf=network,time_limit=0.1  points -2  458s
+time point written: greedy vs expectimax:leaf=network,time_limit=0.1 @0.1s  n=48 win 0.083 ppg -1.667
+time pair: greedy vs mcts:time_limit=0.1 @0.1s  games=48
+  time game 193  greedy vs mcts:time_limit=0.1  points -2  461s
+  time game 194  greedy vs mcts:time_limit=0.1  points +1  465s
+  time game 195  greedy vs mcts:time_limit=0.1  points +1  467s
+  time game 196  greedy vs mcts:time_limit=0.1  points -1  469s
+  time game 197  greedy vs mcts:time_limit=0.1  points -2  472s
+  time game 198  greedy vs mcts:time_limit=0.1  points -2  475s
+  time game 199  greedy vs mcts:time_limit=0.1  points -1  478s
+  time game 200  greedy vs mcts:time_limit=0.1  points -2  480s
+  time game 201  greedy vs mcts:time_limit=0.1  points -2  482s
+  time game 202  greedy vs mcts:time_limit=0.1  points -1  485s
+  time game 203  greedy vs mcts:time_limit=0.1  points -1  487s
+  time game 204  greedy vs mcts:time_limit=0.1  points -1  490s
+  time game 205  greedy vs mcts:time_limit=0.1  points -1  491s
+  time game 206  greedy vs mcts:time_limit=0.1  points +2  493s
+  time game 207  greedy vs mcts:time_limit=0.1  points +1  495s
+  time game 208  greedy vs mcts:time_limit=0.1  points -1  498s
+  time game 209  greedy vs mcts:time_limit=0.1  points -2  501s
+  time game 210  greedy vs mcts:time_limit=0.1  points -1  504s
+  time game 211  greedy vs mcts:time_limit=0.1  points -1  506s
+  time game 212  greedy vs mcts:time_limit=0.1  points -1  509s
+  time game 213  greedy vs mcts:time_limit=0.1  points +1  511s
+  time game 214  greedy vs mcts:time_limit=0.1  points +1  514s
+  time game 215  greedy vs mcts:time_limit=0.1  points +2  515s
+  time game 216  greedy vs mcts:time_limit=0.1  points +2  517s
+  time game 217  greedy vs mcts:time_limit=0.1  points -2  519s
+  time game 218  greedy vs mcts:time_limit=0.1  points -2  520s
+  time game 219  greedy vs mcts:time_limit=0.1  points +1  523s
+  time game 220  greedy vs mcts:time_limit=0.1  points -1  525s
+  time game 221  greedy vs mcts:time_limit=0.1  points +3  526s
+  time game 222  greedy vs mcts:time_limit=0.1  points +1  529s
+  time game 223  greedy vs mcts:time_limit=0.1  points -2  531s
+  time game 224  greedy vs mcts:time_limit=0.1  points -1  533s
+  time game 225  greedy vs mcts:time_limit=0.1  points -1  535s
+  time game 226  greedy vs mcts:time_limit=0.1  points -1  537s
+  time game 227  greedy vs mcts:time_limit=0.1  points -1  540s
+  time game 228  greedy vs mcts:time_limit=0.1  points -1  541s
+  time game 229  greedy vs mcts:time_limit=0.1  points -2  544s
+  time game 230  greedy vs mcts:time_limit=0.1  points -1  547s
+  time game 231  greedy vs mcts:time_limit=0.1  points -1  549s
+  time game 232  greedy vs mcts:time_limit=0.1  points -1  551s
+  time game 233  greedy vs mcts:time_limit=0.1  points -1  554s
+  time game 234  greedy vs mcts:time_limit=0.1  points -1  556s
+  time game 235  greedy vs mcts:time_limit=0.1  points +1  558s
+  time game 236  greedy vs mcts:time_limit=0.1  points +1  560s
+  time game 237  greedy vs mcts:time_limit=0.1  points -1  562s
+  time game 238  greedy vs mcts:time_limit=0.1  points -1  564s
+  time game 239  greedy vs mcts:time_limit=0.1  points +1  566s
+  time game 240  greedy vs mcts:time_limit=0.1  points +1  568s
+time point written: greedy vs mcts:time_limit=0.1 @0.1s  n=48 win 0.312 ppg -0.479
+time pair: expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5 @0.5s  games=48
+  time game 241  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +2  583s
+  time game 242  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  600s
+  time game 243  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  620s
+  time game 244  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  640s
+  time game 245  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  663s
+  time game 246  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  686s
+  time game 247  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  705s
+  time game 248  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  724s
+  time game 249  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +3  743s
+  time game 250  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  766s
+  time game 251  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  785s
+  time game 252  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  815s
+  time game 253  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  835s
+  time game 254  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  857s
+  time game 255  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  886s
+  time game 256  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  911s
+  time game 257  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  931s
+  time game 258  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  951s
+  time game 259  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  971s
+  time game 260  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  988s
+  time game 261  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1012s
+  time game 262  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  1030s
+  time game 263  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1049s
+  time game 264  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1067s
+  time game 265  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1092s
+  time game 266  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1112s
+  time game 267  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1132s
+  time game 268  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1152s
+  time game 269  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1177s
+  time game 270  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  1196s
+  time game 271  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1218s
+  time game 272  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1237s
+  time game 273  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -3  1257s
+  time game 274  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1283s
+  time game 275  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1308s
+  time game 276  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1330s
+  time game 277  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1348s
+  time game 278  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1366s
+  time game 279  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +3  1395s
+  time game 280  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1422s
+  time game 281  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1439s
+  time game 282  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -2  1458s
+  time game 283  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1480s
+  time game 284  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1499s
+  time game 285  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1517s
+  time game 286  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1533s
+  time game 287  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1554s
+  time game 288  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1583s
+time point written: expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5 @0.5s  n=48 win 0.458 ppg -0.125
+time pair: expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5 @0.5s  games=48
+  time game 289  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1595s
+  time game 290  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1605s
+  time game 291  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1611s
+  time game 292  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1621s
+  time game 293  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1630s
+  time game 294  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1639s
+  time game 295  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1652s
+  time game 296  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1662s
+  time game 297  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1671s
+  time game 298  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1682s
+  time game 299  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1697s
+  time game 300  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1706s
+  time game 301  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1712s
+  time game 302  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1721s
+  time game 303  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -2  1731s
+  time game 304  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1741s
+  time game 305  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1756s
+  time game 306  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +3  1765s
+  time game 307  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1775s
+  time game 308  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1788s
+  time game 309  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1799s
+  time game 310  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1811s
+  time game 311  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1818s
+  time game 312  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1827s
+  time game 313  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1833s
+  time game 314  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1839s
+  time game 315  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1852s
+  time game 316  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1860s
+  time game 317  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1869s
+  time game 318  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1877s
+  time game 319  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1882s
+  time game 320  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1894s
+  time game 321  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1908s
+  time game 322  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1916s
+  time game 323  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +3  1927s
+  time game 324  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1938s
+  time game 325  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  1949s
+  time game 326  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1960s
+  time game 327  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1973s
+  time game 328  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  1983s
+  time game 329  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  1994s
+  time game 330  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  2004s
+  time game 331  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  2011s
+  time game 332  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  2022s
+  time game 333  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  2034s
+  time game 334  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -2  2047s
+  time game 335  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points -1  2061s
+  time game 336  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  2068s
+time point written: expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5 @0.5s  n=48 win 0.729 ppg +0.833
+time pair: greedy vs expectimax:leaf=heuristic,time_limit=0.5 @0.5s  games=48
+  time game 337  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2079s
+  time game 338  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2087s
+  time game 339  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -3  2094s
+  time game 340  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2102s
+  time game 341  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2112s
+  time game 342  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2121s
+  time game 343  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2134s
+  time game 344  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2147s
+  time game 345  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2159s
+  time game 346  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2169s
+  time game 347  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2177s
+  time game 348  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2189s
+  time game 349  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2200s
+  time game 350  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2208s
+  time game 351  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2218s
+  time game 352  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2229s
+  time game 353  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2242s
+  time game 354  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2254s
+  time game 355  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2265s
+  time game 356  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2275s
+  time game 357  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2284s
+  time game 358  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2291s
+  time game 359  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2302s
+  time game 360  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2310s
+  time game 361  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2321s
+  time game 362  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2333s
+  time game 363  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2343s
+  time game 364  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2353s
+  time game 365  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2364s
+  time game 366  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2376s
+  time game 367  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2385s
+  time game 368  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2393s
+  time game 369  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2406s
+  time game 370  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -2  2416s
+  time game 371  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2427s
+  time game 372  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -3  2438s
+  time game 373  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2449s
+  time game 374  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2458s
+  time game 375  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2470s
+  time game 376  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2483s
+  time game 377  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2492s
+  time game 378  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2499s
+  time game 379  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2507s
+  time game 380  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2514s
+  time game 381  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +2  2525s
+  time game 382  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2537s
+  time game 383  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points +1  2545s
+  time game 384  greedy vs expectimax:leaf=heuristic,time_limit=0.5  points -1  2552s
+time point written: greedy vs expectimax:leaf=heuristic,time_limit=0.5 @0.5s  n=48 win 0.500 ppg -0.104
+time pair: greedy vs expectimax:leaf=network,time_limit=0.5 @0.5s  games=48
+  time game 385  greedy vs expectimax:leaf=network,time_limit=0.5  points +1  2553s
+  time game 386  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2553s
+  time game 387  greedy vs expectimax:leaf=network,time_limit=0.5  points +1  2554s
+  time game 388  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2554s
+  time game 389  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2554s
+  time game 390  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2554s
+  time game 391  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2555s
+  time game 392  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2555s
+  time game 393  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2555s
+  time game 394  greedy vs expectimax:leaf=network,time_limit=0.5  points +1  2556s
+  time game 395  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2556s
+  time game 396  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2556s
+  time game 397  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2556s
+  time game 398  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2557s
+  time game 399  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2557s
+  time game 400  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2557s
+  time game 401  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2557s
+  time game 402  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2558s
+  time game 403  greedy vs expectimax:leaf=network,time_limit=0.5  points +2  2558s
+  time game 404  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2558s
+  time game 405  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2559s
+  time game 406  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2559s
+  time game 407  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2559s
+  time game 408  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2559s
+  time game 409  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2559s
+  time game 410  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2560s
+  time game 411  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2560s
+  time game 412  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2560s
+  time game 413  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2560s
+  time game 414  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2561s
+  time game 415  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2561s
+  time game 416  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2561s
+  time game 417  greedy vs expectimax:leaf=network,time_limit=0.5  points +1  2561s
+  time game 418  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2562s
+  time game 419  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2562s
+  time game 420  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2562s
+  time game 421  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2563s
+  time game 422  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2563s
+  time game 423  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2563s
+  time game 424  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2563s
+  time game 425  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2563s
+  time game 426  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2564s
+  time game 427  greedy vs expectimax:leaf=network,time_limit=0.5  points +1  2564s
+  time game 428  greedy vs expectimax:leaf=network,time_limit=0.5  points -2  2564s
+  time game 429  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2564s
+  time game 430  greedy vs expectimax:leaf=network,time_limit=0.5  points -3  2565s
+  time game 431  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2565s
+  time game 432  greedy vs expectimax:leaf=network,time_limit=0.5  points -1  2565s
+time point written: greedy vs expectimax:leaf=network,time_limit=0.5 @0.5s  n=48 win 0.125 ppg -1.417
+time pair: greedy vs mcts:time_limit=0.5 @0.5s  games=48
+  time game 433  greedy vs mcts:time_limit=0.5  points +1  2577s
+  time game 434  greedy vs mcts:time_limit=0.5  points -1  2592s
+  time game 435  greedy vs mcts:time_limit=0.5  points +2  2598s
+  time game 436  greedy vs mcts:time_limit=0.5  points -1  2605s
+  time game 437  greedy vs mcts:time_limit=0.5  points -2  2620s
+  time game 438  greedy vs mcts:time_limit=0.5  points -2  2633s
+  time game 439  greedy vs mcts:time_limit=0.5  points +1  2642s
+  time game 440  greedy vs mcts:time_limit=0.5  points -1  2647s
+  time game 441  greedy vs mcts:time_limit=0.5  points +2  2657s
+  time game 442  greedy vs mcts:time_limit=0.5  points -3  2664s
+  time game 443  greedy vs mcts:time_limit=0.5  points -1  2671s
+  time game 444  greedy vs mcts:time_limit=0.5  points -2  2680s
+  time game 445  greedy vs mcts:time_limit=0.5  points -2  2691s
+  time game 446  greedy vs mcts:time_limit=0.5  points -1  2703s
+  time game 447  greedy vs mcts:time_limit=0.5  points -1  2714s
+  time game 448  greedy vs mcts:time_limit=0.5  points -3  2723s
+  time game 449  greedy vs mcts:time_limit=0.5  points -1  2730s
+  time game 450  greedy vs mcts:time_limit=0.5  points +2  2746s
+  time game 451  greedy vs mcts:time_limit=0.5  points +1  2756s
+  time game 452  greedy vs mcts:time_limit=0.5  points -1  2768s
+  time game 453  greedy vs mcts:time_limit=0.5  points -1  2779s
+  time game 454  greedy vs mcts:time_limit=0.5  points -1  2789s
+  time game 455  greedy vs mcts:time_limit=0.5  points -1  2799s
+  time game 456  greedy vs mcts:time_limit=0.5  points -1  2810s
+  time game 457  greedy vs mcts:time_limit=0.5  points -2  2819s
+  time game 458  greedy vs mcts:time_limit=0.5  points -1  2831s
+  time game 459  greedy vs mcts:time_limit=0.5  points -2  2841s
+  time game 460  greedy vs mcts:time_limit=0.5  points -1  2851s
+  time game 461  greedy vs mcts:time_limit=0.5  points -1  2860s
+  time game 462  greedy vs mcts:time_limit=0.5  points -1  2874s
+  time game 463  greedy vs mcts:time_limit=0.5  points -1  2883s
+  time game 464  greedy vs mcts:time_limit=0.5  points +3  2891s
+  time game 465  greedy vs mcts:time_limit=0.5  points +1  2902s
+  time game 466  greedy vs mcts:time_limit=0.5  points -2  2909s
+  time game 467  greedy vs mcts:time_limit=0.5  points +2  2918s
+  time game 468  greedy vs mcts:time_limit=0.5  points -1  2930s
+  time game 469  greedy vs mcts:time_limit=0.5  points -1  2945s
+  time game 470  greedy vs mcts:time_limit=0.5  points -2  2956s
+  time game 471  greedy vs mcts:time_limit=0.5  points -1  2967s
+  time game 472  greedy vs mcts:time_limit=0.5  points +2  2977s
+  time game 473  greedy vs mcts:time_limit=0.5  points -1  2989s
+  time game 474  greedy vs mcts:time_limit=0.5  points -1  3003s
+  time game 475  greedy vs mcts:time_limit=0.5  points -1  3023s
+  time game 476  greedy vs mcts:time_limit=0.5  points -1  3037s
+  time game 477  greedy vs mcts:time_limit=0.5  points +3  3047s
+  time game 478  greedy vs mcts:time_limit=0.5  points -2  3056s
+  time game 479  greedy vs mcts:time_limit=0.5  points -1  3071s
+  time game 480  greedy vs mcts:time_limit=0.5  points +1  3080s
+time point written: greedy vs mcts:time_limit=0.5 @0.5s  n=48 win 0.250 ppg -0.583
+time pair: expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0 @1.0s  games=48
+  time game 481  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3124s
+  time game 482  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -2  3171s
+  time game 483  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3215s
+  time game 484  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3259s
+  time game 485  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  3319s
+  time game 486  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -2  3365s
+  time game 487  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3401s
+  time game 488  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3442s
+  time game 489  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3480s
+  time game 490  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  3525s
+  time game 491  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3567s
+  time game 492  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3606s
+  time game 493  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +3  3646s
+  time game 494  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +2  3686s
+  time game 495  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  3743s
+  time game 496  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3790s
+  time game 497  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3837s
+  time game 498  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3887s
+  time game 499  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  3923s
+  time game 500  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  3958s
+  time game 501  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4004s
+  time game 502  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4054s
+  time game 503  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  4088s
+  time game 504  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -2  4126s
+  time game 505  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +3  4172s
+  time game 506  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4222s
+  time game 507  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4262s
+  time game 508  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4312s
+  time game 509  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4394s
+  time game 510  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4448s
+  time game 511  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  4487s
+  time game 512  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4536s
+  time game 513  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +2  4579s
+  time game 514  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  4617s
+  time game 515  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4652s
+  time game 516  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +2  4691s
+  time game 517  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4729s
+  time game 518  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4778s
+  time game 519  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  4816s
+  time game 520  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +2  4858s
+  time game 521  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -2  4906s
+  time game 522  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  4943s
+  time game 523  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  4974s
+  time game 524  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5006s
+  time game 525  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5032s
+  time game 526  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5071s
+  time game 527  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -2  5106s
+  time game 528  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5141s
+time point written: expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0 @1.0s  n=48 win 0.396 ppg -0.125
+time pair: expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0 @1.0s  games=48
+  time game 529  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5177s
+  time game 530  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5199s
+  time game 531  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5217s
+  time game 532  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5235s
+  time game 533  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +3  5255s
+  time game 534  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5277s
+  time game 535  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5287s
+  time game 536  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5303s
+  time game 537  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5329s
+  time game 538  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5346s
+  time game 539  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5368s
+  time game 540  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5390s
+  time game 541  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5404s
+  time game 542  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5419s
+  time game 543  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5435s
+  time game 544  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5448s
+  time game 545  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5473s
+  time game 546  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +3  5481s
+  time game 547  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5489s
+  time game 548  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +3  5505s
+  time game 549  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5523s
+  time game 550  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5549s
+  time game 551  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5564s
+  time game 552  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5581s
+  time game 553  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5596s
+  time game 554  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5607s
+  time game 555  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5627s
+  time game 556  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5654s
+  time game 557  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5679s
+  time game 558  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5701s
+  time game 559  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5724s
+  time game 560  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5749s
+  time game 561  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5767s
+  time game 562  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5786s
+  time game 563  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5808s
+  time game 564  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5838s
+  time game 565  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5856s
+  time game 566  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5872s
+  time game 567  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5894s
+  time game 568  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5908s
+  time game 569  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5929s
+  time game 570  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  5956s
+  time game 571  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  5972s
+  time game 572  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  5997s
+  time game 573  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  6016s
+  time game 574  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -1  6034s
+  time game 575  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +2  6048s
+  time game 576  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points -2  6072s
+time point written: expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0 @1.0s  n=48 win 0.729 ppg +0.938
+time pair: greedy vs expectimax:leaf=heuristic,time_limit=1.0 @1.0s  games=48
+  time game 577  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6087s
+  time game 578  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6107s
+  time game 579  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6121s
+  time game 580  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6141s
+  time game 581  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6162s
+  time game 582  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6187s
+  time game 583  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6208s
+  time game 584  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6231s
+  time game 585  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6251s
+  time game 586  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -3  6272s
+  time game 587  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6294s
+  time game 588  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6312s
+  time game 589  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6330s
+  time game 590  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6353s
+  time game 591  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6376s
+  time game 592  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6400s
+  time game 593  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6420s
+  time game 594  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6440s
+  time game 595  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6462s
+  time game 596  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6493s
+  time game 597  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6518s
+  time game 598  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6544s
+  time game 599  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6561s
+  time game 600  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6577s
+  time game 601  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6598s
+  time game 602  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6618s
+  time game 603  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6637s
+  time game 604  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6658s
+  time game 605  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6680s
+  time game 606  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6698s
+  time game 607  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6718s
+  time game 608  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6738s
+  time game 609  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +2  6756s
+  time game 610  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6777s
+  time game 611  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6798s
+  time game 612  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6823s
+  time game 613  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6844s
+  time game 614  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6866s
+  time game 615  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +3  6885s
+  time game 616  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  6906s
+  time game 617  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6929s
+  time game 618  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6951s
+  time game 619  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  6970s
+  time game 620  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -2  6986s
+  time game 621  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  7008s
+  time game 622  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  7024s
+  time game 623  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points -1  7038s
+  time game 624  greedy vs expectimax:leaf=heuristic,time_limit=1.0  points +1  7056s
+time point written: greedy vs expectimax:leaf=heuristic,time_limit=1.0 @1.0s  n=48 win 0.396 ppg -0.333
+time pair: greedy vs expectimax:leaf=network,time_limit=1.0 @1.0s  games=48
+  time game 625  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7057s
+  time game 626  greedy vs expectimax:leaf=network,time_limit=1.0  points -3  7057s
+  time game 627  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7058s
+  time game 628  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7058s
+  time game 629  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7058s
+  time game 630  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7058s
+  time game 631  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7059s
+  time game 632  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7059s
+  time game 633  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7059s
+  time game 634  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7059s
+  time game 635  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7060s
+  time game 636  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7060s
+  time game 637  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7061s
+  time game 638  greedy vs expectimax:leaf=network,time_limit=1.0  points -3  7061s
+  time game 639  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7062s
+  time game 640  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7062s
+  time game 641  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7062s
+  time game 642  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7062s
+  time game 643  greedy vs expectimax:leaf=network,time_limit=1.0  points -3  7063s
+  time game 644  greedy vs expectimax:leaf=network,time_limit=1.0  points -3  7063s
+  time game 645  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7063s
+  time game 646  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7064s
+  time game 647  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7064s
+  time game 648  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7064s
+  time game 649  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7064s
+  time game 650  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7065s
+  time game 651  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7065s
+  time game 652  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7065s
+  time game 653  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7065s
+  time game 654  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7065s
+  time game 655  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7066s
+  time game 656  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7066s
+  time game 657  greedy vs expectimax:leaf=network,time_limit=1.0  points +1  7066s
+  time game 658  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7066s
+  time game 659  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7067s
+  time game 660  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7067s
+  time game 661  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7067s
+  time game 662  greedy vs expectimax:leaf=network,time_limit=1.0  points -3  7068s
+  time game 663  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7068s
+  time game 664  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7068s
+  time game 665  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7069s
+  time game 666  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7069s
+  time game 667  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7069s
+  time game 668  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7069s
+  time game 669  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7070s
+  time game 670  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7070s
+  time game 671  greedy vs expectimax:leaf=network,time_limit=1.0  points -1  7070s
+  time game 672  greedy vs expectimax:leaf=network,time_limit=1.0  points -2  7071s
+time point written: greedy vs expectimax:leaf=network,time_limit=1.0 @1.0s  n=48 win 0.188 ppg -1.146
+time pair: greedy vs mcts:time_limit=1.0 @1.0s  games=48
+  time game 673  greedy vs mcts:time_limit=1.0  points +2  7094s
+  time game 674  greedy vs mcts:time_limit=1.0  points +1  7123s
+  time game 675  greedy vs mcts:time_limit=1.0  points +1  7143s
+  time game 676  greedy vs mcts:time_limit=1.0  points -1  7171s
+  time game 677  greedy vs mcts:time_limit=1.0  points +1  7191s
+  time game 678  greedy vs mcts:time_limit=1.0  points -1  7221s
+  time game 679  greedy vs mcts:time_limit=1.0  points -1  7235s
+  time game 680  greedy vs mcts:time_limit=1.0  points +1  7256s
+  time game 681  greedy vs mcts:time_limit=1.0  points -2  7277s
+  time game 682  greedy vs mcts:time_limit=1.0  points -3  7300s
+  time game 683  greedy vs mcts:time_limit=1.0  points -1  7327s
+  time game 684  greedy vs mcts:time_limit=1.0  points -3  7340s
+  time game 685  greedy vs mcts:time_limit=1.0  points -1  7360s
+  time game 686  greedy vs mcts:time_limit=1.0  points -1  7383s
+  time game 687  greedy vs mcts:time_limit=1.0  points -2  7409s
+  time game 688  greedy vs mcts:time_limit=1.0  points -1  7435s
+  time game 689  greedy vs mcts:time_limit=1.0  points -1  7468s
+  time game 690  greedy vs mcts:time_limit=1.0  points -1  7493s
+  time game 691  greedy vs mcts:time_limit=1.0  points +1  7517s
+  time game 692  greedy vs mcts:time_limit=1.0  points +1  7541s
+  time game 693  greedy vs mcts:time_limit=1.0  points -1  7556s
+  time game 694  greedy vs mcts:time_limit=1.0  points -3  7571s
+  time game 695  greedy vs mcts:time_limit=1.0  points +1  7591s
+  time game 696  greedy vs mcts:time_limit=1.0  points -1  7613s
+  time game 697  greedy vs mcts:time_limit=1.0  points +2  7625s
+  time game 698  greedy vs mcts:time_limit=1.0  points -1  7647s
+  time game 699  greedy vs mcts:time_limit=1.0  points +2  7670s
+  time game 700  greedy vs mcts:time_limit=1.0  points -1  7705s
+  time game 701  greedy vs mcts:time_limit=1.0  points +2  7720s
+  time game 702  greedy vs mcts:time_limit=1.0  points -1  7740s
+  time game 703  greedy vs mcts:time_limit=1.0  points +1  7762s
+  time game 704  greedy vs mcts:time_limit=1.0  points -1  7790s
+  time game 705  greedy vs mcts:time_limit=1.0  points +1  7812s
+  time game 706  greedy vs mcts:time_limit=1.0  points -2  7831s
+  time game 707  greedy vs mcts:time_limit=1.0  points +1  7850s
+  time game 708  greedy vs mcts:time_limit=1.0  points -1  7868s
+  time game 709  greedy vs mcts:time_limit=1.0  points -1  7882s
+  time game 710  greedy vs mcts:time_limit=1.0  points +1  7910s
+  time game 711  greedy vs mcts:time_limit=1.0  points +1  7932s
+  time game 712  greedy vs mcts:time_limit=1.0  points +1  7956s
+  time game 713  greedy vs mcts:time_limit=1.0  points -2  7973s
+  time game 714  greedy vs mcts:time_limit=1.0  points +1  7996s
+  time game 715  greedy vs mcts:time_limit=1.0  points -1  8034s
+  time game 716  greedy vs mcts:time_limit=1.0  points -1  8052s
+  time game 717  greedy vs mcts:time_limit=1.0  points -2  8068s
+  time game 718  greedy vs mcts:time_limit=1.0  points -1  8086s
+  time game 719  greedy vs mcts:time_limit=1.0  points -1  8116s
+  time game 720  greedy vs mcts:time_limit=1.0  points -1  8141s
+time point written: greedy vs mcts:time_limit=1.0 @1.0s  n=48 win 0.375 ppg -0.396
+TIME_DUEL_DONE elapsed=8141s
+merged 42 matches
+STUDY_DONE

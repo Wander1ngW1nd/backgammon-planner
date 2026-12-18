@@ -1,0 +1,107 @@
+Network checkpoint: network:model.pt (C++ depth 0..1 only)
+MCTS leaf: danil:contact-model
+Playing 68 game(s), workers=1
+  game 1/68  random vs greedy  points -2  0s
+  game 2/68  random vs greedy  points -3  0s
+  game 3/68  random vs expectimax:leaf=heuristic,time_limit=0.1  points -3  2s
+  game 4/68  random vs expectimax:leaf=heuristic,time_limit=0.1  points -3  5s
+  game 5/68  random vs expectimax:leaf=network,time_limit=0.1  points -2  6s
+  game 6/68  random vs expectimax:leaf=network,time_limit=0.1  points -3  6s
+  game 7/68  random vs os_mcts:simulations=50  points -3  6s
+  game 8/68  random vs os_mcts:simulations=50  points -3  7s
+  game 9/68  random vs os_mcts:simulations=200  points -3  7s
+  game 10/68  random vs os_mcts:simulations=200  points -3  7s
+  game 11/68  random vs os_mcts:simulations=1000  points -3  9s
+  game 12/68  random vs os_mcts:simulations=1000  points -2  11s
+  game 13/68  random vs mcts:time_limit=0.1  points -2  14s
+  game 14/68  random vs mcts:time_limit=0.1  points -2  17s
+  game 15/68  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points +1  20s
+  game 16/68  greedy vs expectimax:leaf=heuristic,time_limit=0.1  points -1  23s
+  game 17/68  greedy vs expectimax:leaf=network,time_limit=0.1  points +1  23s
+  game 18/68  greedy vs expectimax:leaf=network,time_limit=0.1  points -3  24s
+  game 19/68  greedy vs os_mcts:simulations=50  points -1  24s
+  game 20/68  greedy vs os_mcts:simulations=50  points +1  24s
+  game 21/68  greedy vs os_mcts:simulations=200  points -1  25s
+  game 22/68  greedy vs os_mcts:simulations=200  points +1  25s
+  game 23/68  greedy vs os_mcts:simulations=1000  points -1  27s
+  game 24/68  greedy vs os_mcts:simulations=1000  points -1  29s
+  game 25/68  greedy vs mcts:time_limit=0.1  points -1  32s
+  game 26/68  greedy vs mcts:time_limit=0.1  points -1  34s
+  game 27/68  expectimax:leaf=heuristic,time_limit=0.1 vs expectimax:leaf=network,time_limit=0.1  points -1  36s
+  game 28/68  expectimax:leaf=heuristic,time_limit=0.1 vs expectimax:leaf=network,time_limit=0.1  points -1  38s
+  game 29/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=50  points +3  40s
+  game 30/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=50  points -2  42s
+  game 31/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=200  points -1  44s
+  game 32/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=200  points +1  47s
+  game 33/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=1000  points +1  51s
+  game 34/68  expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=1000  points -1  54s
+  game 35/68  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +3  58s
+  game 36/68  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -1  63s
+  game 37/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=50  points +1  64s
+  game 38/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=50  points +1  65s
+  game 39/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=200  points -1  66s
+  game 40/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=200  points -1  67s
+  game 41/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=1000  points +1  69s
+  game 42/68  expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=1000  points +2  71s
+  game 43/68  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  74s
+  game 44/68  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points -1  76s
+  game 45/68  os_mcts:simulations=50 vs os_mcts:simulations=200  points +1  77s
+  game 46/68  os_mcts:simulations=50 vs os_mcts:simulations=200  points -1  77s
+  game 47/68  os_mcts:simulations=50 vs os_mcts:simulations=1000  points -1  79s
+  game 48/68  os_mcts:simulations=50 vs os_mcts:simulations=1000  points +1  81s
+  game 49/68  os_mcts:simulations=50 vs mcts:time_limit=0.1  points +2  82s
+  game 50/68  os_mcts:simulations=50 vs mcts:time_limit=0.1  points -1  84s
+  game 51/68  os_mcts:simulations=200 vs os_mcts:simulations=1000  points +1  86s
+  game 52/68  os_mcts:simulations=200 vs os_mcts:simulations=1000  points -1  87s
+  game 53/68  os_mcts:simulations=200 vs mcts:time_limit=0.1  points -1  90s
+  game 54/68  os_mcts:simulations=200 vs mcts:time_limit=0.1  points -1  92s
+  game 55/68  os_mcts:simulations=1000 vs mcts:time_limit=0.1  points -2  96s
+  game 56/68  os_mcts:simulations=1000 vs mcts:time_limit=0.1  points +1  100s
+  game 57/68  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points +1  104s
+  game 58/68  expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  points -2  107s
+  game 59/68  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  126s
+  game 60/68  expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  points -1  148s
+  game 61/68  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  194s
+  game 62/68  expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  points -1  229s
+  game 63/68  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +3  235s
+  game 64/68  expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  points +1  239s
+  game 65/68  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +2  247s
+  game 66/68  expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  points +1  259s
+  game 67/68  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  280s
+  game 68/68  expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  points +1  303s
+Finished in 302.6s
+  round_robin: random vs greedy  win 0.000 [0.000, 0.658]  ppg -2.500  time 0.0000/0.0002s  evals 0.0/11.3
+  round_robin: random vs expectimax:leaf=heuristic,time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -3.000  time 0.0000/0.0965s  evals 0.0/1785.5
+  round_robin: random vs expectimax:leaf=network,time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -2.500  time 0.0000/0.0307s  evals 0.0/3984.1
+  round_robin: random vs os_mcts:simulations=50  win 0.000 [0.000, 0.658]  ppg -3.000  time 0.0000/0.0051s  evals 0.0/57.0
+  round_robin: random vs os_mcts:simulations=200  win 0.000 [0.000, 0.658]  ppg -3.000  time 0.0000/0.0173s  evals 0.0/212.8
+  round_robin: random vs os_mcts:simulations=1000  win 0.000 [0.000, 0.658]  ppg -2.500  time 0.0000/0.0965s  evals 0.0/1200.0
+  round_robin: random vs mcts:time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -2.000  time 0.0000/0.0956s  evals 0.0/1678.4
+  round_robin: greedy vs expectimax:leaf=heuristic,time_limit=0.1  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0002/0.0981s  evals 9.2/1760.5
+  round_robin: greedy vs expectimax:leaf=network,time_limit=0.1  win 0.500 [0.095, 0.905]  ppg -1.000  time 0.0004/0.0272s  evals 20.9/3228.6
+  round_robin: greedy vs os_mcts:simulations=50  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0002/0.0035s  evals 9.2/52.4
+  round_robin: greedy vs os_mcts:simulations=200  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0002/0.0174s  evals 11.5/234.3
+  round_robin: greedy vs os_mcts:simulations=1000  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.0002/0.1006s  evals 12.3/1225.0
+  round_robin: greedy vs mcts:time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.0003/0.0955s  evals 13.7/1688.6
+  round_robin: expectimax:leaf=heuristic,time_limit=0.1 vs expectimax:leaf=network,time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.0934/0.0248s  evals 1814.5/3215.7
+  round_robin: expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=50  win 0.500 [0.095, 0.905]  ppg +0.500  time 0.0974/0.0037s  evals 1705.2/54.1
+  round_robin: expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=200  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0965/0.0146s  evals 1643.8/209.8
+  round_robin: expectimax:leaf=heuristic,time_limit=0.1 vs os_mcts:simulations=1000  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0962/0.0891s  evals 1613.3/1119.0
+  round_robin: expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  win 0.500 [0.095, 0.905]  ppg +1.000  time 0.0970/0.0958s  evals 1636.3/1687.5
+  round_robin: expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=50  win 1.000 [0.342, 1.000]  ppg +1.000  time 0.0285/0.0044s  evals 3617.7/55.9
+  round_robin: expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=200  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.0341/0.0176s  evals 4548.5/231.6
+  round_robin: expectimax:leaf=network,time_limit=0.1 vs os_mcts:simulations=1000  win 1.000 [0.342, 1.000]  ppg +1.500  time 0.0332/0.0836s  evals 4563.0/1083.3
+  round_robin: expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0372/0.0960s  evals 5305.2/1925.3
+  round_robin: os_mcts:simulations=50 vs os_mcts:simulations=200  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0037/0.0164s  evals 56.2/225.0
+  round_robin: os_mcts:simulations=50 vs os_mcts:simulations=1000  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0039/0.0948s  evals 56.9/1210.5
+  round_robin: os_mcts:simulations=50 vs mcts:time_limit=0.1  win 0.500 [0.095, 0.905]  ppg +0.500  time 0.0037/0.0954s  evals 57.1/1883.7
+  round_robin: os_mcts:simulations=200 vs os_mcts:simulations=1000  win 0.500 [0.095, 0.905]  ppg +0.000  time 0.0144/0.0848s  evals 211.4/1083.3
+  round_robin: os_mcts:simulations=200 vs mcts:time_limit=0.1  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.0169/0.0954s  evals 223.5/1891.0
+  round_robin: os_mcts:simulations=1000 vs mcts:time_limit=0.1  win 0.500 [0.095, 0.905]  ppg -0.500  time 0.0902/0.0961s  evals 1150.0/1821.7
+  ablation_time: expectimax:leaf=heuristic,time_limit=0.1 vs mcts:time_limit=0.1  win 0.500 [0.095, 0.905]  ppg -0.500  time 0.0942/0.0954s  evals 1675.8/1814.0
+  ablation_time: expectimax:leaf=heuristic,time_limit=0.5 vs mcts:time_limit=0.5  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.4769/0.4836s  evals 8346.9/8737.9
+  ablation_time: expectimax:leaf=heuristic,time_limit=1.0 vs mcts:time_limit=1.0  win 0.000 [0.000, 0.658]  ppg -1.000  time 0.9057/0.9684s  evals 15069.8/14533.2
+  ablation_time: expectimax:leaf=network,time_limit=0.1 vs mcts:time_limit=0.1  win 1.000 [0.342, 1.000]  ppg +2.000  time 0.0561/0.0959s  evals 5397.6/1307.1
+  ablation_time: expectimax:leaf=network,time_limit=0.5 vs mcts:time_limit=0.5  win 1.000 [0.342, 1.000]  ppg +1.500  time 0.0610/0.4846s  evals 6401.7/7707.7
+  ablation_time: expectimax:leaf=network,time_limit=1.0 vs mcts:time_limit=1.0  win 1.000 [0.342, 1.000]  ppg +1.000  time 0.0612/0.9569s  evals 6722.6/14739.5
+Elo: expectimax:leaf=network,time_limit=0.1 1575, mcts:time_limit=0.1 1571, os_mcts:simulations=1000 1526, os_mcts:simulations=200 1515, expectimax:leaf=heuristic,time_limit=0.1 1508, os_mcts:simulations=50 1504, greedy 1469, random 1333

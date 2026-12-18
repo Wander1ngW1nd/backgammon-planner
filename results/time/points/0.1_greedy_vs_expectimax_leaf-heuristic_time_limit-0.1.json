@@ -1,0 +1,28 @@
+{
+  "a": "greedy",
+  "b": "expectimax:leaf=heuristic,time_limit=0.1",
+  "budget": 0.1,
+  "budget_kind": "time",
+  "games": 48,
+  "unfinished": 0,
+  "wins_a": 19,
+  "win_rate_a": 0.3958333333333333,
+  "win_rate_ci": [
+    0.2702062649595057,
+    0.5368984540306487
+  ],
+  "ppg_a": -0.375,
+  "ppg_ci": [
+    -0.777734667946475,
+    0.027734667946475
+  ],
+  "avg_time_per_move_a": 0.00012809562589551798,
+  "max_time_per_move_a": 0.0017002089880406857,
+  "avg_eval_calls_per_move_a": 10.994570135746606,
+  "avg_time_per_move_b": 0.09651640276128996,
+  "max_time_per_move_b": 0.17554791714064777,
+  "avg_eval_calls_per_move_b": 3015.909843606256,
+  "moves_a": 1105,
+  "moves_b": 1087,
+  "series": "vs_greedy"
+}
